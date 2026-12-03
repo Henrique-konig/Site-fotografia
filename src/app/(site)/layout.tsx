@@ -1,10 +1,10 @@
 import { Cabecalho } from "@/components/Cabecalho";
 import { Rodape } from "@/components/Rodape";
 import { BotaoWhatsApp } from "@/components/BotaoWhatsApp";
-import { SITE_PADRAO } from "@/lib/site";
+import { getConfiguracao } from "@/lib/conteudo";
 
-export default function SiteLayout({ children }: LayoutProps<"/">) {
-  const site = SITE_PADRAO;
+export default async function SiteLayout({ children }: LayoutProps<"/">) {
+  const site = await getConfiguracao();
   return (
     <>
       <Cabecalho nome={site.nome} />

@@ -1,0 +1,82 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Torneio {
+  id           String   @id @default(cuid())
+  slug         String   @unique
+  nome         String
+  cidade       String
+  local        String?
+  data         DateTime @db.Date
+  capaUrl      String?
+  capaLargura  Int?
+  capaAltura   Int?
+  // Trava de menor: capa com menor identificável só aparece com autorização confirmada
+  capaMenor    Boolean  @default(false)
+  capaAutoriz  Boolean  @default(false)
+  linkVenda    String?
+  publicado    Boolean  @default(false)
+  fotos        Foto[]
+  criadoEm     DateTime @default(now())
+  atualizadoEm DateTime @updatedAt
+
+  @@index([publicado, data(sort: Desc)])
+  @@index([cidade])
+}
+
+model Categoria {
+  id    String @id @default(cuid())
+  nome  String @unique
+  slug  String @unique
+  ordem Int    @default(0)
+  fotos Foto[]
+
+  @@index([ordem])
+}
+
+model Foto {
+  id                    String     @id @default(cuid())
+  url                   String
+  alt                   String
+  largura               Int
+  altura                Int
+  ordem                 Int        @default(0)
+  destaque              Boolean    @default(false)
+  publicada             Boolean    @default(false)
+  // Sem default: o painel obriga a responder
+  menorIdentificavel    Boolean
+  autorizacaoConfirmada Boolean    @default(false)
+  categoriaId           String?
+  categoria             Categoria? @relation(fields: [categoriaId], references: [id], onDelete: SetNull)
+  torneioId             String?
+  torneio               Torneio?   @relation(fields: [torneioId], references: [id], onDelete: SetNull)
+  criadoEm              DateTime   @default(now())
+  atualizadoEm          DateTime   @updatedAt
+
+  @@index([publicada, categoriaId, ordem])
+  @@index([torneioId, ordem])
+  @@index([publicada, destaque])
+}
+
+// Registro único (id = 1): dados que o fotógrafo edita no /admin
+model Configuracao {
+  id           Int      @id @default(1)
+  nome         String   @default("[PENDENTE: nome]")
+  cidade       String   @default("[PENDENTE: cidade e região]")
+  whatsapp     String   @default("")
+  instagram    String   @default("")
+  emailRemocao String   @default("")
+  linkLoja     String   @default("")
+  textoSobre   String   @default("[PENDENTE: texto sobre escrito pelo fotógrafo]")
+  heroUrl      String?
+  heroLargura  Int?
+  heroAltura   Int?
+  heroAlt      String   @default("")
+  atualizadoEm DateTime @updatedAt
+}
