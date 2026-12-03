@@ -62,7 +62,7 @@ export function UploadLote({ categorias, torneios, torneioInicial, categoriaInic
     };
     await Promise.all(Array.from({ length: Math.min(SIMULTANEOS, arquivos.length) }, trabalhador));
 
-    const boas = enviadas.filter((x): x is Enviada => !!x);
+    const boas = enviadas.flatMap((x, i) => (x ? [{ ...x, codigo: arquivos[i].name.replace(/\.[^.]+$/, "") }] : []));
     const falhas = arquivos.length - boas.length;
     if (!boas.length) {
       setRodando(false);

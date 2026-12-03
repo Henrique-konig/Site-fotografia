@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { normalizarChave, reaisParaCentavos } from "@/lib/pix";
 
 // Aceita o link de qualquer hospedagem de imagem (Cloudinary, outro serviço ou seu servidor), só https.
 // Marca d'água e otimização automáticas só funcionam com Cloudinary.
@@ -35,6 +36,7 @@ export const esquemaTorneio = z
     capaMenor: booleano,
     capaAutoriz: booleano,
     linkVenda: linkExterno,
+    vendaPix: booleano,
     publicado: booleano,
   })
   .transform((t) => ({ ...t, slug: t.slug || slugify(t.nome) }))
@@ -51,6 +53,7 @@ export const esquemaFoto = z
     largura: dimensao,
     altura: dimensao,
     alt: texto(5, 200, "Descreva a foto em poucas palavras (ex.: “goleiro defendendo pênalti”)."),
+    codigo: z.string().trim().max(60, "Use no máximo 60 caracteres.").transform((v) => v || null),
     categoriaId: z.string().trim().transform((v) => v || null),
     torneioId: z.string().trim().transform((v) => v || null),
     ordem: z.coerce.number().int().min(0).max(100000).catch(0),
@@ -88,6 +91,25 @@ export const esquemaConfig = z.object({
   heroLargura: z.union([z.literal(""), dimensao]).transform((v) => (v === "" ? null : v)),
   heroAltura: z.union([z.literal(""), dimensao]).transform((v) => (v === "" ? null : v)),
   heroAlt: z.string().trim().max(200),
+  pixTipo: z.enum(["", "cpf", "cnpj", "email", "celular", "aleatoria"], "Escolha o tipo da chave Pix."),
+  pixChave: z.string().trim().max(77),
+  pixNome: z.string().trim().max(25, "Use no máximo 25 caracteres (limite do Pix)."),
+  pixCidade: z.string().trim().max(15, "Use no máximo 15 caracteres (limite do Pix)."),
+  precoFoto: z.string().trim(),
+}).transform((c, ctx) => {
+  const { precoFoto, ...resto } = c;
+  const quer = !!(c.pixChave || c.pixNome || c.pixCidade || precoFoto || c.pixTipo);
+  if (!quer) return { ...resto, pixTipo: "", pixChave: "", precoFotoCentavos: 0 };
+  const falta = (path: string, message: string) => ctx.addIssue({ code: "custom", path: [path], message });
+  const chave = c.pixTipo ? normalizarChave(c.pixTipo, c.pixChave) : null;
+  if (!c.pixTipo) falta("pixTipo", "Escolha o tipo da chave Pix.");
+  else if (!chave) falta("pixChave", "Chave inválida para o tipo escolhido.");
+  if (!c.pixNome) falta("pixNome", "Escreva o nome que aparece no Pix (como no banco).");
+  if (!c.pixCidade) falta("pixCidade", "Escreva a cidade da conta.");
+  const centavos = reaisParaCentavos(precoFoto || "0");
+  if (centavos === null) falta("precoFoto", "Preço inválido. Ex.: 20 ou 20,50");
+  else if (centavos > 100000) falta("precoFoto", "Preço alto demais (máx. R$ 1.000 por foto).");
+  return { ...resto, pixChave: chave ?? "", precoFotoCentavos: centavos ?? 0 };
 });
 
 export type EstadoForm = { ok?: boolean; mensagem?: string; erros?: Record<string, string> };

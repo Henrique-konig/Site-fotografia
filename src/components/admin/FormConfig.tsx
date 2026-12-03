@@ -2,10 +2,12 @@
 
 import { salvarConfig } from "@/app/admin/acoes";
 import { Aviso, Campo, CampoImagem, classeCampo, useFormAcao } from "@/components/admin/form";
+import { TIPOS_CHAVE } from "@/lib/pix";
 
 type C = {
   nome: string; cidade: string; whatsapp: string; instagram: string; emailRemocao: string; linkLoja: string; textoSobre: string;
   heroUrl: string | null; heroLargura: number | null; heroAltura: number | null; heroAlt: string;
+  pixTipo: string; pixChave: string; pixNome: string; pixCidade: string; precoFotoCentavos: number;
 };
 
 export function FormConfig({ c }: { c: C }) {
@@ -25,6 +27,24 @@ export function FormConfig({ c }: { c: C }) {
       </Campo>
       <CampoImagem prefixo="hero" rotulo="Foto principal da página inicial" erro={e.heroUrl} url={c.heroUrl} largura={c.heroLargura} altura={c.heroAltura} />
       <Campo nome="heroAlt" rotulo="Descrição da foto principal" erro={e.heroAlt} defaultValue={c.heroAlt} maxLength={200} />
+      <fieldset className="space-y-5 rounded-lg border-2 border-linha p-4">
+        <legend className="px-1 font-semibold">Venda de fotos por Pix</legend>
+        <p className="text-sm text-cinza">
+          O cliente escolhe as fotos, paga o seu Pix e manda o comprovante no seu WhatsApp. O site NÃO confirma o pagamento: confira no app do seu banco antes de liberar o Drive. Deixe tudo vazio para desligar.
+        </p>
+        <Campo nome="pixTipo" rotulo="Tipo da chave Pix" erro={e.pixTipo}>
+          <select id="pixTipo" name="pixTipo" defaultValue={c.pixTipo} className={classeCampo} aria-invalid={!!e.pixTipo}>
+            <option value="">Não vender por Pix</option>
+            {TIPOS_CHAVE.map((t) => <option key={t.valor} value={t.valor}>{t.rotulo}</option>)}
+          </select>
+        </Campo>
+        <Campo nome="pixChave" rotulo="Chave Pix" erro={e.pixChave} ajuda="A chave fica visível para quem for comprar. Prefira a chave aleatória, assim seu CPF não aparece no site." defaultValue={c.pixChave} maxLength={77} autoComplete="off" />
+        <div className="grid gap-5 sm:grid-cols-2">
+          <Campo nome="pixNome" rotulo="Nome do recebedor" erro={e.pixNome} ajuda="Como aparece no banco. Máx. 25." defaultValue={c.pixNome} maxLength={25} />
+          <Campo nome="pixCidade" rotulo="Cidade da conta" erro={e.pixCidade} ajuda="Máx. 15." defaultValue={c.pixCidade} maxLength={15} />
+        </div>
+        <Campo nome="precoFoto" rotulo="Preço por foto (R$)" erro={e.precoFoto} ajuda="Ex.: 20 ou 20,50. Cada torneio escolhe se vende por Pix." inputMode="decimal" defaultValue={c.precoFotoCentavos ? (c.precoFotoCentavos / 100).toFixed(2).replace(".", ",") : ""} />
+      </fieldset>
       <button type="submit" disabled={pendente} className="btn btn-principal w-full sm:w-auto disabled:opacity-60">{pendente ? "Salvando…" : "Salvar dados"}</button>
     </form>
   );

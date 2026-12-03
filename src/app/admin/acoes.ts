@@ -78,7 +78,7 @@ export type ResultadoLote = { ok: boolean; salvas: number; mensagem: string };
 
 // Salva várias fotos já enviadas. Cada uma passa pela MESMA validação da foto avulsa (inclui a trava de menor).
 export async function salvarLote(entrada: {
-  fotos: { url: string; largura: number; altura: number }[];
+  fotos: { url: string; largura: number; altura: number; codigo?: string }[];
   alt: string; torneioId: string; categoriaId: string; menorIdentificavel: string; autorizacaoConfirmada: boolean; publicada: boolean;
 }): Promise<ResultadoLote> {
   await exigirAdmin();
@@ -93,7 +93,7 @@ export async function salvarLote(entrada: {
   const itens = [];
   for (const [i, f] of entrada.fotos.entries()) {
     const r = esquemaFoto.safeParse({
-      url: f.url, largura: f.largura, altura: f.altura,
+      url: f.url, largura: f.largura, altura: f.altura, codigo: String(f.codigo ?? "").slice(0, 60),
       alt: `${base.slice(0, 190)} ${i + 1}`.trim(),
       torneioId: entrada.torneioId, categoriaId: entrada.categoriaId,
       menorIdentificavel: entrada.menorIdentificavel,

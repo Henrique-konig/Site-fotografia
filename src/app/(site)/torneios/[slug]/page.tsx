@@ -8,6 +8,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { LinhasDeCampo } from "@/components/LinhasDeCampo";
 import { getConfiguracao, getSlugsTorneios, getTorneio } from "@/lib/conteudo";
 import { marcar, urlCloudinary } from "@/lib/marca-dagua";
+import { formatarReais } from "@/lib/pix";
 import { dataExtenso, dataISO } from "@/lib/formato";
 
 export async function generateStaticParams() {
@@ -43,6 +44,12 @@ async function Conteudo({ params }: { params: PageProps<"/torneios/[slug]">["par
   const [t, site] = await Promise.all([getTorneio(slug), getConfiguracao()]);
   if (!t) notFound();
 
+  // Venda por Pix só liga com tudo configurado (chave, preço, WhatsApp) e marcada no torneio.
+  const vendaAtiva = t.vendaPix && !!site.pixChave && site.precoFotoCentavos > 0 && !!site.whatsapp && t.fotos.length > 0;
+  const venda = vendaAtiva
+    ? { precoCentavos: site.precoFotoCentavos, pix: { chave: site.pixChave, nome: site.pixNome, cidade: site.pixCidade }, whatsapp: site.whatsapp, torneio: t.nome }
+    : undefined;
+
   const evento = {
     "@context": "https://schema.org",
     "@type": "SportsEvent",
@@ -76,26 +83,38 @@ async function Conteudo({ params }: { params: PageProps<"/torneios/[slug]">["par
             {t.local ? `${t.local} · ` : ""}
             {t.cidade}
           </p>
-          <div className="mt-8">
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            {venda && (
+              <a href="#amostras" className="btn btn-principal btn-grande">
+                Escolher fotos e comprar · {formatarReais(venda.precoCentavos)} cada
+              </a>
+            )}
             {t.linkVenda ? (
-              <a href={t.linkVenda} className="btn btn-principal btn-grande" rel="noopener" target="_blank">
-                Ver e comprar fotos ↗
+              <a href={t.linkVenda} className={`btn btn-grande ${venda ? "border-2 border-osso/60 hover:bg-osso hover:text-noite" : "btn-principal"}`} rel="noopener" target="_blank">
+                {venda ? "Ou comprar na loja online ↗" : "Ver e comprar fotos ↗"}
                 <span className="sr-only">(abre em nova aba)</span>
               </a>
-            ) : (
+            ) : !venda ? (
               <p className="inline-flex min-h-14 items-center rounded-full border-2 border-osso/50 px-7 text-lg font-bold">
                 Fotos em breve
               </p>
-            )}
+            ) : null}
           </div>
         </div>
       </header>
 
       <section className="mx-auto max-w-7xl px-4 py-14 md:px-8 md:py-20" aria-labelledby="amostras">
         <p className="rotulo text-violeta">Prévia</p>
-        <h2 id="amostras" className="mt-3 mb-10 text-2xl">Amostras</h2>
+        <h2 id="amostras" className="mt-3 mb-10 text-2xl">{vendaAtiva ? "Escolha suas fotos" : "Amostras"}</h2>
         {t.fotos.length ? (
-          <Galeria fotos={t.fotos.map((f) => ({ ...f, url: marcar(f.url, site.nome) }))} />
+          <>
+          {venda && (
+            <p className="mb-6 max-w-2xl text-bruma">
+              Toque no círculo ✓ de cada foto para selecionar ({formatarReais(venda.precoCentavos)} por foto). No fim, pague por Pix e mande o comprovante no WhatsApp: as fotos sem marca d’água chegam por link do Drive.
+            </p>
+          )}
+          <Galeria fotos={t.fotos.map((f) => ({ ...f, url: marcar(f.url, site.nome) }))} venda={venda} />
+          </>
         ) : (
           <p className="rounded-2xl border border-dashed border-white/20 p-8 text-bruma">As amostras deste torneio ainda não foram publicadas.</p>
         )}

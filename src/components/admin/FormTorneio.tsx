@@ -6,7 +6,7 @@ import { Aviso, Caixa, Campo, CampoImagem, useFormAcao } from "@/components/admi
 type T = {
   id: string; nome: string; slug: string; cidade: string; local: string | null; data: string;
   capaUrl: string | null; capaLargura: number | null; capaAltura: number | null;
-  capaMenor: boolean; capaAutoriz: boolean; linkVenda: string | null; publicado: boolean;
+  capaMenor: boolean; capaAutoriz: boolean; linkVenda: string | null; vendaPix: boolean; publicado: boolean;
 };
 
 export function FormTorneio({ t }: { t?: T }) {
@@ -31,6 +31,7 @@ export function FormTorneio({ t }: { t?: T }) {
         defaultValue={t?.linkVenda ?? ""}
         placeholder="https://…"
       />
+      <Caixa nome="vendaPix" rotulo="Vender fotos por Pix neste torneio (precisa configurar o Pix em Dados do site)" defaultChecked={t?.vendaPix} />
       <CampoImagem prefixo="capa" rotulo="Foto de capa" erro={e.capaUrl} url={t?.capaUrl} largura={t?.capaLargura} altura={t?.capaAltura} />
       <fieldset className="rounded-lg border-2 border-linha p-4">
         <legend className="px-1 font-semibold">Capa e menores de idade</legend>

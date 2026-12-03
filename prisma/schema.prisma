@@ -22,6 +22,8 @@ model Torneio {
   capaMenor    Boolean  @default(false)
   capaAutoriz  Boolean  @default(false)
   linkVenda    String?
+  // Venda manual por Pix: o cliente escolhe as fotos, paga o Pix do fotógrafo e manda o comprovante no WhatsApp
+  vendaPix     Boolean  @default(false)
   publicado    Boolean  @default(false)
   fotos        Foto[]
   criadoEm     DateTime @default(now())
@@ -45,6 +47,8 @@ model Foto {
   id                    String     @id @default(cuid())
   url                   String
   alt                   String
+  // Nome do arquivo original (ex.: IMG_1234): o cliente cita no pedido e o fotógrafo acha no Drive
+  codigo                String?
   largura               Int
   altura                Int
   ordem                 Int        @default(0)
@@ -80,6 +84,12 @@ model Configuracao {
   heroLargura  Int?
   heroAltura   Int?
   heroAlt      String   @default("")
+  // Pix do fotógrafo (venda manual). preço 0 = venda por Pix desligada
+  pixTipo           String @default("")
+  pixChave          String @default("")
+  pixNome           String @default("")
+  pixCidade         String @default("")
+  precoFotoCentavos Int    @default(0)
   atualizadoEm DateTime @updatedAt
 }
 
