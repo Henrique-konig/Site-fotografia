@@ -47,7 +47,6 @@ async function Conteudo({ params }: { params: PageProps<"/torneios/[slug]">["par
     "@type": "SportsEvent",
     name: t.nome,
     startDate: dataISO(t.data),
-    sport: "Futebol",
     location: { "@type": "Place", name: t.local ?? t.cidade, address: t.cidade },
     ...(t.capaUrl && { image: t.capaUrl }),
   };

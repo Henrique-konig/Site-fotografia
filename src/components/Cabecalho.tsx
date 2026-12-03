@@ -2,7 +2,7 @@ import Link from "next/link";
 
 const links = [
   { href: "/portfolio", rotulo: "Portfólio" },
-  { href: "/torneios", rotulo: "Torneios" },
+  { href: "/torneios", rotulo: "Eventos" },
   { href: "/sobre", rotulo: "Sobre" },
 ];
 

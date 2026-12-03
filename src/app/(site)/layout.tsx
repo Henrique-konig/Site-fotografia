@@ -13,7 +13,7 @@ export default async function SiteLayout({ children }: LayoutProps<"/">) {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
     name: site.nome,
-    description: "Fotografia de torneios de futebol e ensaios sob encomenda.",
+    description: "Fotografia profissional: ensaios, eventos, retratos e coberturas esportivas.",
     url: SITE_URL,
     areaServed: site.cidade,
     ...(site.heroUrl && { image: site.heroUrl }),

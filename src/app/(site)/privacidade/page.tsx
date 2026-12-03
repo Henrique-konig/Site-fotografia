@@ -20,8 +20,8 @@ export default async function Privacidade() {
         <section className={bloco}>
           <h2 className="text-xl">Quais fotos aparecem aqui</h2>
           <p className="mt-3 text-bruma">
-            Publico amostras de eventos esportivos e ensaios para mostrar meu trabalho e ajudar você a achar as fotos do seu
-            torneio. Fotos em que aparece criança ou adolescente identificável só são publicadas com autorização do
+            Publico amostras de ensaios, eventos e coberturas esportivas para mostrar meu trabalho e ajudar você a achar as suas
+            fotos. Fotos em que aparece criança ou adolescente identificável só são publicadas com autorização do
             responsável.
           </p>
         </section>

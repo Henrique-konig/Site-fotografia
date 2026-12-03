@@ -9,7 +9,7 @@ import { numeroPagina, textoParam } from "@/lib/formato";
 
 export const metadata: Metadata = {
   title: "Portfólio",
-  description: "Fotos de torneios, times, ensaios e eventos.",
+  description: "Portfólio de ensaios, eventos, retratos e esportes.",
   alternates: { canonical: "/portfolio" },
 };
 
@@ -17,7 +17,7 @@ export default function Portfolio({ searchParams }: PageProps<"/portfolio">) {
   return (
     <>
       <CabecalhoPagina rotulo="Portfólio" titulo={<>Meu <em className="font-serif font-normal text-violeta">trabalho</em></>}>
-        Torneios, times, ensaios e eventos. Toque numa foto para ampliar.
+        Ensaios, eventos, retratos e esportes. Toque numa foto para ampliar.
       </CabecalhoPagina>
       <div className="mx-auto max-w-7xl px-4 py-10 md:px-8 md:py-14">
         <Suspense fallback={<div className="h-96 animate-pulse rounded-2xl bg-carvao" aria-hidden="true" />}>
