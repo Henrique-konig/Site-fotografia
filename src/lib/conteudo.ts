@@ -20,6 +20,11 @@ const CONFIG_PADRAO = {
   heroLargura: null as number | null,
   heroAltura: null as number | null,
   heroAlt: "",
+  pixTipo: "",
+  pixChave: "",
+  pixNome: "",
+  pixCidade: "",
+  precoFotoCentavos: 0,
 };
 
 // Foto só aparece publicada e, se tiver menor identificável, com autorização confirmada.
@@ -28,12 +33,12 @@ export const FOTO_VISIVEL: Prisma.FotoWhereInput = {
   OR: [{ menorIdentificavel: false }, { autorizacaoConfirmada: true }],
 };
 
-const CAMPOS_FOTO = { id: true, url: true, alt: true, largura: true, altura: true } as const;
-export type FotoPublica = { id: string; url: string; alt: string; largura: number; altura: number };
+const CAMPOS_FOTO = { id: true, url: true, alt: true, codigo: true, largura: true, altura: true } as const;
+export type FotoPublica = { id: string; url: string; alt: string; codigo: string | null; largura: number; altura: number };
 
 const CAMPOS_TORNEIO = {
   id: true, slug: true, nome: true, cidade: true, local: true, data: true,
-  capaUrl: true, capaLargura: true, capaAltura: true, capaMenor: true, capaAutoriz: true, linkVenda: true,
+  capaUrl: true, capaLargura: true, capaAltura: true, capaMenor: true, capaAutoriz: true, linkVenda: true, vendaPix: true,
 } as const;
 
 type TorneioBruto = Prisma.TorneioGetPayload<{ select: typeof CAMPOS_TORNEIO }>;
@@ -108,7 +113,7 @@ export async function getTorneio(slug: string) {
     where: { slug, publicado: true },
     select: {
       ...CAMPOS_TORNEIO,
-      fotos: { where: FOTO_VISIVEL, orderBy: [{ ordem: "asc" }, { criadoEm: "asc" }], take: 24, select: CAMPOS_FOTO },
+      fotos: { where: FOTO_VISIVEL, orderBy: [{ ordem: "asc" }, { criadoEm: "asc" }], take: 120, select: CAMPOS_FOTO },
     },
   });
   if (!t) return null;

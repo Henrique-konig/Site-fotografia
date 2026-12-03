@@ -5,7 +5,7 @@ import { Aviso, Caixa, Campo, CampoImagem, classeCampo, useFormAcao } from "@/co
 
 type Opcao = { id: string; nome: string };
 type F = {
-  id: string; url: string; alt: string; largura: number; altura: number; ordem: number; destaque: boolean; publicada: boolean;
+  id: string; url: string; alt: string; codigo: string | null; largura: number; altura: number; ordem: number; destaque: boolean; publicada: boolean;
   menorIdentificavel: boolean; autorizacaoConfirmada: boolean; categoriaId: string | null; torneioId: string | null;
 };
 
@@ -29,6 +29,7 @@ export function FormFoto({ f, categorias, torneios, torneioInicial, categoriaIni
         maxLength={200}
         required
       />
+      <Campo nome="codigo" rotulo="Código da foto" erro={e.codigo} ajuda="Nome do arquivo original (ex.: IMG_1234). O cliente cita no pedido e você acha no Drive." defaultValue={f?.codigo ?? ""} maxLength={60} />
       <div className="grid gap-5 sm:grid-cols-2">
         <Campo nome="torneioId" rotulo="Torneio">
           <select id="torneioId" name="torneioId" defaultValue={f?.torneioId ?? torneioInicial ?? ""} className={classeCampo}>

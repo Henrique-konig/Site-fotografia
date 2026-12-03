@@ -173,3 +173,24 @@ src/components/    componentes (galeria/lightbox, busca, formulários)
 src/lib/           banco, autenticação, consultas com cache, validação
 src/proxy.ts       redireciona /admin sem cookie (a checagem real fica em cada página e ação)
 ```
+
+## Venda de fotos por Pix (manual)
+
+Fluxo: o cliente abre o torneio, **seleciona as fotos** (com marca d'água), toca em **Comprar com Pix**, paga pelo QR Code ou "copia e cola" e manda o **comprovante no seu WhatsApp** (a mensagem já vai escrita com o pedido, o total e os códigos das fotos). Você **confere o Pix no app do seu banco** e envia as fotos originais por **link do Drive**.
+
+Importante: o site **não confirma pagamento** e **não entrega arquivo**. Quem confirma e libera é você. Nunca libere só por causa de um print de comprovante: confira se o dinheiro entrou.
+
+1. Em **Dados do site → Venda de fotos por Pix**: tipo e chave Pix (prefira chave aleatória, assim seu CPF não aparece no site), nome do recebedor (como no banco, máx. 25), cidade (máx. 15) e preço por foto. O WhatsApp também precisa estar preenchido.
+2. Em cada torneio, marque **"Vender fotos por Pix neste torneio"**.
+3. Em cada foto, o **Código** é o nome do arquivo original (ex.: `IMG_1234`). No envio em lote ele vem do nome do arquivo sozinho. É por esse código que você acha a foto no Drive.
+4. Suba **todas** as fotos do torneio como amostra (a página mostra até 120).
+
+### Atualizando um site que já está no ar (ordem importa)
+
+Esta versão adiciona colunas no banco. **Rode a migração ANTES de o deploy entrar**, senão o site quebra até você rodar:
+
+```powershell
+npm run db:deploy
+```
+
+(com o `.env` apontando para o banco de produção, como na primeira instalação). Só depois faça o merge/deploy.
