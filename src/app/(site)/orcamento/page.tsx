@@ -11,7 +11,9 @@ export const metadata: Metadata = {
 
 export default async function Orcamento() {
   const [site, categorias] = await Promise.all([getConfiguracao(), getCategorias()]);
-  const tipos = [...categorias.map((c) => c.nome), "Outro"];
+  // Sem categorias cadastradas no /admin, usa uma lista padrão para o formulário não ficar vazio.
+  const base = categorias.length ? categorias.map((c) => c.nome) : ["Ensaio", "Evento", "Retrato", "Esportes", "Aniversário"];
+  const tipos = [...base, "Outro"];
   return (
     <>
       <CabecalhoPagina rotulo="Orçamento" titulo={<>Vamos <em className="font-serif font-normal text-violeta">conversar?</em></>}>
