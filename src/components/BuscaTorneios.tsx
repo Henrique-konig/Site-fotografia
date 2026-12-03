@@ -25,7 +25,7 @@ export function BuscaTorneios({ valor }: { valor: string }) {
         buscar(new FormData(e.currentTarget).get("q")?.toString() ?? "");
       }}
     >
-      <label htmlFor="busca" className="mb-2 block font-semibold">
+      <label htmlFor="busca" className="mb-3 block font-semibold">
         Buscar por nome do torneio ou cidade
       </label>
       <input
@@ -41,9 +41,9 @@ export function BuscaTorneios({ valor }: { valor: string }) {
           clearTimeout(espera.current);
           espera.current = setTimeout(() => buscar(texto), 250);
         }}
-        className="min-h-12 w-full rounded-lg border-2 border-linha bg-white px-4 text-base focus:border-tinta focus:outline-none"
+        className="min-h-14 w-full rounded-full border border-white/15 bg-carvao px-6 text-base text-osso placeholder:text-bruma/70 focus:border-violeta focus:outline-none"
       />
-      <p className="mt-2 h-5 text-sm text-cinza" aria-live="polite">
+      <p className="mt-2 h-5 text-sm text-bruma" aria-live="polite">
         {carregando ? "Buscando…" : ""}
       </p>
     </form>

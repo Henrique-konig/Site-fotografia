@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { Galeria } from "@/components/Galeria";
 import { JsonLd } from "@/components/JsonLd";
+import { LinhasDeCampo } from "@/components/LinhasDeCampo";
 import { getSlugsTorneios, getTorneio } from "@/lib/conteudo";
 import { dataExtenso, dataISO } from "@/lib/formato";
 
@@ -30,7 +31,7 @@ export async function generateMetadata({ params }: PageProps<"/torneios/[slug]">
 export default function PaginaTorneio({ params }: PageProps<"/torneios/[slug]">) {
   // params dentro de Suspense: torneios novos (fora do build) renderizam sem bloquear a página.
   return (
-    <Suspense fallback={<div className="h-[60svh] animate-pulse bg-tinta" aria-hidden="true" />}>
+    <Suspense fallback={<div className="h-[60svh] animate-pulse bg-carvao" aria-hidden="true" />}>
       <Conteudo params={params} />
     </Suspense>
   );
@@ -53,28 +54,36 @@ async function Conteudo({ params }: { params: PageProps<"/torneios/[slug]">["par
   return (
     <article>
       <JsonLd dados={evento} />
-      <header className="relative isolate overflow-hidden bg-tinta text-papel">
-        {t.capaUrl && (
-          <Image src={t.capaUrl} alt="" fill preload sizes="100vw" className="-z-10 object-cover opacity-60" />
+      <header className="relative isolate overflow-hidden">
+        {t.capaUrl ? (
+          <Image src={t.capaUrl} alt="" fill preload sizes="100vw" className="-z-10 object-cover" />
+        ) : (
+          <>
+            <div className="absolute inset-0 -z-10 bg-gradient-to-br from-ameixa to-noite" />
+            <LinhasDeCampo className="absolute inset-0 -z-10 size-full text-white/[0.08]" />
+          </>
         )}
-        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-tinta to-transparent" />
-        <div className="mx-auto max-w-6xl px-4 pt-24 pb-10 md:px-8 md:pt-40">
-          <Link href="/torneios" className="flex min-h-11 w-fit items-center text-sm font-semibold text-papel/90 hover:underline">
+        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-noite via-noite/60 to-noite/20" />
+        <div className="mx-auto max-w-7xl px-4 pt-24 pb-12 md:px-8 md:pt-44 md:pb-16">
+          <Link href="/torneios" className="flex min-h-11 w-fit items-center text-sm font-bold text-osso/80 hover:text-violeta">
             ← Todos os torneios
           </Link>
-          <h1 className="mt-2 text-3xl">{t.nome}</h1>
-          <p className="mt-3 text-lg text-papel/90">
-            <time dateTime={dataISO(t.data)}>{dataExtenso(t.data)}</time> · {t.local ? `${t.local}, ` : ""}
+          <time dateTime={dataISO(t.data)} className="mt-3 inline-block rounded-full bg-violeta px-4 py-1.5 text-sm font-bold text-noite">
+            {dataExtenso(t.data)}
+          </time>
+          <h1 className="mt-4 max-w-4xl text-[clamp(2.25rem,7vw,5.5rem)]">{t.nome}</h1>
+          <p className="mt-4 text-lg text-osso/85">
+            {t.local ? `${t.local} · ` : ""}
             {t.cidade}
           </p>
           <div className="mt-8">
             {t.linkVenda ? (
-              <a href={t.linkVenda} className="btn btn-principal text-lg" rel="noopener" target="_blank">
+              <a href={t.linkVenda} className="btn btn-principal btn-grande" rel="noopener" target="_blank">
                 Ver e comprar fotos ↗
                 <span className="sr-only">(abre em nova aba)</span>
               </a>
             ) : (
-              <p className="inline-flex min-h-11 items-center rounded-full border-2 border-papel/60 px-5 font-semibold">
+              <p className="inline-flex min-h-14 items-center rounded-full border-2 border-osso/50 px-7 text-lg font-bold">
                 Fotos em breve
               </p>
             )}
@@ -82,15 +91,16 @@ async function Conteudo({ params }: { params: PageProps<"/torneios/[slug]">["par
         </div>
       </header>
 
-      <section className="mx-auto max-w-6xl px-4 py-12 md:px-8" aria-labelledby="amostras">
-        <h2 id="amostras" className="mb-8 text-2xl">Amostras</h2>
+      <section className="mx-auto max-w-7xl px-4 py-14 md:px-8 md:py-20" aria-labelledby="amostras">
+        <p className="rotulo text-violeta">Prévia</p>
+        <h2 id="amostras" className="mt-3 mb-10 text-2xl">Amostras</h2>
         {t.fotos.length ? (
           <Galeria fotos={t.fotos} />
         ) : (
-          <p className="text-cinza">As amostras deste torneio ainda não foram publicadas.</p>
+          <p className="rounded-2xl border border-dashed border-white/20 p-8 text-bruma">As amostras deste torneio ainda não foram publicadas.</p>
         )}
         {t.linkVenda && t.fotos.length > 0 && (
-          <a href={t.linkVenda} className="btn btn-principal mt-10" rel="noopener" target="_blank">
+          <a href={t.linkVenda} className="btn btn-principal btn-grande mt-12" rel="noopener" target="_blank">
             Ver todas e comprar ↗<span className="sr-only">(abre em nova aba)</span>
           </a>
         )}

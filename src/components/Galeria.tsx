@@ -33,7 +33,7 @@ export function Galeria({ fotos }: { fotos: FotoPublica[] }) {
             <button
               type="button"
               onClick={() => setAberta(i)}
-              className="group block w-full overflow-hidden rounded-lg"
+              className="group block w-full overflow-hidden rounded-xl"
               aria-label={`Ampliar: ${f.alt}`}
             >
               <Image
@@ -42,7 +42,7 @@ export function Galeria({ fotos }: { fotos: FotoPublica[] }) {
                 width={f.largura}
                 height={f.altura}
                 sizes="(min-width: 1152px) 370px, (min-width: 768px) 33vw, 50vw"
-                className="h-auto w-full bg-linha transition-transform duration-300 group-hover:scale-[1.02]"
+                className="h-auto w-full bg-grafite transition-transform duration-500 group-hover:scale-[1.04]"
               />
             </button>
           </li>
@@ -65,7 +65,7 @@ export function Galeria({ fotos }: { fotos: FotoPublica[] }) {
           inicioToque.current = null;
           if (Math.abs(dx) > 50) ir(dx < 0 ? 1 : -1);
         }}
-        className="m-0 h-dvh max-h-none w-screen max-w-none bg-tinta/95 p-0 text-papel backdrop:bg-tinta/80"
+        className="m-0 h-dvh max-h-none w-screen max-w-none bg-noite/95 p-0 text-osso backdrop:bg-noite/80 backdrop:backdrop-blur-sm"
       >
         {atual && (
           <div className="relative flex h-full flex-col">
@@ -76,7 +76,7 @@ export function Galeria({ fotos }: { fotos: FotoPublica[] }) {
               <button
                 type="button"
                 onClick={() => setAberta(null)}
-                className="flex size-11 items-center justify-center rounded-full text-2xl hover:bg-papel/10"
+                className="flex size-11 items-center justify-center rounded-full text-2xl hover:bg-white/10"
                 aria-label="Fechar"
                 autoFocus
               >
@@ -88,10 +88,10 @@ export function Galeria({ fotos }: { fotos: FotoPublica[] }) {
             </div>
             {fotos.length > 1 && (
               <div className="flex justify-between p-2">
-                <button type="button" onClick={() => ir(-1)} className="btn hover:bg-papel/10" aria-label="Foto anterior">
+                <button type="button" onClick={() => ir(-1)} className="btn border border-white/20 hover:bg-white/10" aria-label="Foto anterior">
                   ← Anterior
                 </button>
-                <button type="button" onClick={() => ir(1)} className="btn hover:bg-papel/10" aria-label="Próxima foto">
+                <button type="button" onClick={() => ir(1)} className="btn border border-white/20 hover:bg-white/10" aria-label="Próxima foto">
                   Próxima →
                 </button>
               </div>

@@ -47,11 +47,11 @@ export function FormOrcamento({ whatsapp, tipos }: { whatsapp: string; tipos: st
     window.location.assign(linkWhatsApp(whatsapp, montarMensagem(c)));
   }
 
-  const campo = "mt-2 block min-h-12 w-full rounded-lg border-2 bg-white px-4 text-base focus:border-tinta focus:outline-none";
-  const borda = (k: keyof Campos) => (erros[k] ? "border-destaque" : "border-linha");
+  const campo = "mt-2 block min-h-12 w-full rounded-xl border bg-grafite px-4 text-base text-osso [color-scheme:dark] placeholder:text-bruma/60 focus:border-violeta focus:outline-none";
+  const borda = (k: keyof Campos) => (erros[k] ? "border-erro" : "border-white/15");
   const ajuda = (k: keyof Campos) =>
     erros[k] && (
-      <p id={`erro-${k}`} className="mt-2 text-sm font-semibold text-destaque">
+      <p id={`erro-${k}`} className="mt-2 text-sm font-semibold text-erro">
         {erros[k]}
       </p>
     );
@@ -77,7 +77,7 @@ export function FormOrcamento({ whatsapp, tipos }: { whatsapp: string; tipos: st
       </div>
       <div className="grid gap-6 sm:grid-cols-2">
         <div>
-          <label htmlFor="data" className="font-semibold">Data <span className="font-normal text-cinza">(se já souber)</span></label>
+          <label htmlFor="data" className="font-semibold">Data <span className="font-normal text-bruma">(se já souber)</span></label>
           <input id="data" name="data" type="date" className={`${campo} ${borda("data")}`} {...aria("data")} />
           {ajuda("data")}
         </div>
@@ -88,7 +88,7 @@ export function FormOrcamento({ whatsapp, tipos }: { whatsapp: string; tipos: st
         </div>
       </div>
       <div>
-        <label htmlFor="detalhes" className="font-semibold">Detalhes <span className="font-normal text-cinza">(opcional)</span></label>
+        <label htmlFor="detalhes" className="font-semibold">Detalhes <span className="font-normal text-bruma">(opcional)</span></label>
         <textarea
           id="detalhes"
           name="detalhes"
@@ -98,10 +98,10 @@ export function FormOrcamento({ whatsapp, tipos }: { whatsapp: string; tipos: st
           className={`${campo} py-3 ${borda("detalhes")}`}
         />
       </div>
-      <button type="submit" className="btn btn-principal w-full text-lg sm:w-auto">
+      <button type="submit" className="btn btn-principal btn-grande w-full sm:w-auto">
         Enviar pelo WhatsApp
       </button>
-      <p className="text-sm text-cinza">Nada é salvo no site: o WhatsApp abre com a mensagem pronta para você enviar.</p>
+      <p className="text-sm text-bruma">Nada é salvo no site: o WhatsApp abre com a mensagem pronta para você enviar.</p>
     </form>
   );
 }

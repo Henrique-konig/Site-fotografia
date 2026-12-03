@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import { CabecalhoPagina } from "@/components/CabecalhoPagina";
 import { Galeria } from "@/components/Galeria";
 import { Paginacao } from "@/components/Paginacao";
 import { getCategorias, listarFotos } from "@/lib/conteudo";
@@ -14,16 +15,20 @@ export const metadata: Metadata = {
 
 export default function Portfolio({ searchParams }: PageProps<"/portfolio">) {
   return (
-    <div className="mx-auto max-w-6xl px-4 py-12 md:px-8 md:py-16">
-      <h1 className="text-3xl">Portfólio</h1>
-      <Suspense fallback={<div className="mt-8 h-96 animate-pulse rounded-lg bg-linha" aria-hidden="true" />}>
-        <Conteudo searchParams={searchParams} />
-      </Suspense>
-      <div className="mt-16 flex flex-wrap items-center gap-4 border-t border-linha pt-8">
-        <p className="titulo text-xl">Gostou? Vamos fotografar o seu.</p>
-        <Link href="/orcamento" className="btn btn-principal">Pedir orçamento</Link>
+    <>
+      <CabecalhoPagina rotulo="Portfólio" titulo={<>Meu <em className="font-serif font-normal text-violeta">trabalho</em></>}>
+        Torneios, times, ensaios e eventos. Toque numa foto para ampliar.
+      </CabecalhoPagina>
+      <div className="mx-auto max-w-7xl px-4 py-10 md:px-8 md:py-14">
+        <Suspense fallback={<div className="h-96 animate-pulse rounded-2xl bg-carvao" aria-hidden="true" />}>
+          <Conteudo searchParams={searchParams} />
+        </Suspense>
+        <div className="mt-20 flex flex-wrap items-center justify-between gap-6 rounded-3xl bg-violeta p-8 text-noite md:p-12">
+          <p className="titulo text-2xl">Gostou? Vamos fotografar o seu.</p>
+          <Link href="/orcamento" className="btn btn-grande bg-noite text-osso hover:bg-grafite">Pedir orçamento</Link>
+        </div>
       </div>
-    </div>
+    </>
   );
 }
 
@@ -34,13 +39,13 @@ async function Conteudo({ searchParams }: { searchParams: PageProps<"/portfolio"
   const [categorias, { fotos, paginas }] = await Promise.all([getCategorias(), listarFotos(categoria, pagina)]);
 
   const chip = (ativo: boolean) =>
-    `flex min-h-11 items-center rounded-full border-2 px-4 font-semibold transition-colors ${
-      ativo ? "border-tinta bg-tinta text-papel" : "border-linha hover:border-tinta"
+    `flex min-h-11 items-center rounded-full border px-5 font-semibold transition-colors ${
+      ativo ? "border-violeta bg-violeta text-noite" : "border-white/20 hover:border-violeta hover:text-violeta"
     }`;
 
   return (
     <>
-      <nav aria-label="Filtrar por categoria" className="mt-8">
+      <nav aria-label="Filtrar por categoria">
         <ul className="flex flex-wrap gap-2">
           <li>
             <Link href="/portfolio" className={chip(!categoria)} aria-current={!categoria ? "page" : undefined} scroll={false}>
@@ -66,9 +71,9 @@ async function Conteudo({ searchParams }: { searchParams: PageProps<"/portfolio"
         {fotos.length ? (
           <Galeria key={`${categoria}-${pagina}`} fotos={fotos} />
         ) : (
-          <div className="rounded-lg border-2 border-dashed border-linha p-8">
-            <p className="font-semibold">Nenhuma foto nesta categoria ainda.</p>
-            <Link href="/portfolio" className="mt-2 inline-flex min-h-11 items-center font-semibold text-destaque hover:underline">
+          <div className="rounded-2xl border border-dashed border-white/20 p-8">
+            <p className="titulo text-lg">Nenhuma foto nesta categoria ainda.</p>
+            <Link href="/portfolio" className="mt-2 inline-flex min-h-11 items-center font-semibold text-violeta hover:underline">
               Ver todas as fotos
             </Link>
           </div>
