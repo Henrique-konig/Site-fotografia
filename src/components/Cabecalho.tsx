@@ -9,7 +9,7 @@ const links = [
 export function Cabecalho({ nome }: { nome: string }) {
   return (
     <header className="border-b border-linha">
-      <a href="#conteudo" className="sr-only focus:not-sr-only focus:absolute focus:p-3">
+      <a href="#conteudo" className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:flex focus:min-h-11 focus:items-center focus:bg-papel focus:px-4">
         Pular para o conteúdo
       </a>
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-1 px-4 py-2 md:px-8">
