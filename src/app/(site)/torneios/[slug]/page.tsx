@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { Galeria } from "@/components/Galeria";
 import { getSlugsTorneios, getTorneio } from "@/lib/conteudo";
 import { dataExtenso, dataISO } from "@/lib/formato";
@@ -25,7 +26,16 @@ export async function generateMetadata({ params }: PageProps<"/torneios/[slug]">
   };
 }
 
-export default async function PaginaTorneio({ params }: PageProps<"/torneios/[slug]">) {
+export default function PaginaTorneio({ params }: PageProps<"/torneios/[slug]">) {
+  // params dentro de Suspense: torneios novos (fora do build) renderizam sem bloquear a página.
+  return (
+    <Suspense fallback={<div className="h-[60svh] animate-pulse bg-tinta" aria-hidden="true" />}>
+      <Conteudo params={params} />
+    </Suspense>
+  );
+}
+
+async function Conteudo({ params }: { params: PageProps<"/torneios/[slug]">["params"] }) {
   const { slug } = await params;
   const t = await getTorneio(slug);
   if (!t) notFound();

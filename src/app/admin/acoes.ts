@@ -1,0 +1,130 @@
+"use server";
+
+import { headers } from "next/headers";
+import { redirect } from "next/navigation";
+import { updateTag } from "next/cache";
+import { auth } from "@/lib/auth";
+import { db } from "@/lib/db";
+import { TAGS } from "@/lib/conteudo";
+import { exigirAdmin } from "@/lib/sessao";
+import {
+  esquemaCategoria, esquemaConfig, esquemaFoto, esquemaTorneio, errosDoZod, slugify, type EstadoForm,
+} from "@/lib/validacao";
+
+const dados = (fd: FormData) => Object.fromEntries([...fd.keys()].map((k) => [k, fd.get(k)?.toString() ?? ""]));
+const id = (v: FormDataEntryValue | null) => (typeof v === "string" && /^[a-z0-9]{10,40}$/i.test(v) ? v : null);
+
+// ---------- Sessão ----------
+export async function sair() {
+  await auth.api.signOut({ headers: await headers() });
+  redirect("/admin/login");
+}
+
+// ---------- Torneios ----------
+export async function salvarTorneio(_: EstadoForm, fd: FormData): Promise<EstadoForm> {
+  await exigirAdmin();
+  const r = esquemaTorneio.safeParse(dados(fd));
+  if (!r.success) return errosDoZod(r.error);
+  const torneioId = id(fd.get("id"));
+  const conflito = await db.torneio.findFirst({ where: { slug: r.data.slug, NOT: torneioId ? { id: torneioId } : undefined } });
+  if (conflito) return { erros: { slug: "Já existe um torneio com esse endereço. Mude o nome ou o endereço." }, mensagem: "Corrija os campos marcados." };
+  const valores = { ...r.data, data: new Date(`${r.data.data}T00:00:00Z`) };
+  const t = torneioId
+    ? await db.torneio.update({ where: { id: torneioId }, data: valores })
+    : await db.torneio.create({ data: valores });
+  updateTag(TAGS.torneios);
+  redirect(`/admin/torneios/${t.id}?salvo=1`);
+}
+
+export async function alternarTorneio(fd: FormData) {
+  await exigirAdmin();
+  const torneioId = id(fd.get("id"));
+  if (!torneioId) return;
+  const t = await db.torneio.findUnique({ where: { id: torneioId } });
+  if (!t) return;
+  // Mesma trava do formulário: capa com menor sem autorização não publica.
+  if (!t.publicado && t.capaUrl && t.capaMenor && !t.capaAutoriz) redirect(`/admin/torneios/${t.id}?bloqueado=1`);
+  await db.torneio.update({ where: { id: t.id }, data: { publicado: !t.publicado } });
+  updateTag(TAGS.torneios);
+}
+
+export async function excluirTorneio(fd: FormData) {
+  await exigirAdmin();
+  const torneioId = id(fd.get("id"));
+  if (!torneioId) return;
+  // Fotos ficam (torneioId vira nulo) para não perder trabalho por engano.
+  await db.torneio.delete({ where: { id: torneioId } }).catch(() => null);
+  updateTag(TAGS.torneios);
+  updateTag(TAGS.fotos);
+  redirect("/admin/torneios");
+}
+
+// ---------- Fotos ----------
+export async function salvarFoto(_: EstadoForm, fd: FormData): Promise<EstadoForm> {
+  await exigirAdmin();
+  const r = esquemaFoto.safeParse(dados(fd));
+  if (!r.success) return errosDoZod(r.error);
+  const fotoId = id(fd.get("id"));
+  if (fotoId) await db.foto.update({ where: { id: fotoId }, data: r.data });
+  else await db.foto.create({ data: r.data });
+  updateTag(TAGS.fotos);
+  if (fd.get("depois") === "outra") {
+    redirect(`/admin/fotos/nova?torneio=${r.data.torneioId ?? ""}&categoria=${r.data.categoriaId ?? ""}&salvo=1`);
+  }
+  redirect(`/admin/fotos?salvo=1${r.data.torneioId ? `&torneio=${r.data.torneioId}` : ""}`);
+}
+
+export async function alternarFoto(fd: FormData) {
+  await exigirAdmin();
+  const fotoId = id(fd.get("id"));
+  if (!fotoId) return;
+  const f = await db.foto.findUnique({ where: { id: fotoId } });
+  if (!f) return;
+  if (!f.publicada && f.menorIdentificavel && !f.autorizacaoConfirmada) redirect(`/admin/fotos/${f.id}?bloqueado=1`);
+  await db.foto.update({ where: { id: f.id }, data: { publicada: !f.publicada } });
+  updateTag(TAGS.fotos);
+}
+
+export async function excluirFoto(fd: FormData) {
+  await exigirAdmin();
+  const fotoId = id(fd.get("id"));
+  if (!fotoId) return;
+  await db.foto.delete({ where: { id: fotoId } }).catch(() => null);
+  updateTag(TAGS.fotos);
+}
+
+// ---------- Categorias ----------
+export async function salvarCategoria(_: EstadoForm, fd: FormData): Promise<EstadoForm> {
+  await exigirAdmin();
+  const r = esquemaCategoria.safeParse(dados(fd));
+  if (!r.success) return errosDoZod(r.error);
+  const catId = id(fd.get("id"));
+  const slug = slugify(r.data.nome);
+  const conflito = await db.categoria.findFirst({
+    where: { OR: [{ slug }, { nome: { equals: r.data.nome, mode: "insensitive" } }], NOT: catId ? { id: catId } : undefined },
+  });
+  if (conflito) return { erros: { nome: "Já existe uma categoria com esse nome." }, mensagem: "Corrija os campos marcados." };
+  if (catId) await db.categoria.update({ where: { id: catId }, data: { ...r.data, slug } });
+  else await db.categoria.create({ data: { ...r.data, slug } });
+  updateTag(TAGS.categorias);
+  return { ok: true, mensagem: "Categoria salva." };
+}
+
+export async function excluirCategoria(fd: FormData) {
+  await exigirAdmin();
+  const catId = id(fd.get("id"));
+  if (!catId) return;
+  await db.categoria.delete({ where: { id: catId } }).catch(() => null); // fotos ficam sem categoria
+  updateTag(TAGS.categorias);
+  updateTag(TAGS.fotos);
+}
+
+// ---------- Configuração ----------
+export async function salvarConfig(_: EstadoForm, fd: FormData): Promise<EstadoForm> {
+  await exigirAdmin();
+  const r = esquemaConfig.safeParse(dados(fd));
+  if (!r.success) return errosDoZod(r.error);
+  await db.configuracao.upsert({ where: { id: 1 }, update: r.data, create: { id: 1, ...r.data } });
+  updateTag(TAGS.config);
+  return { ok: true, mensagem: "Dados salvos. O site já foi atualizado." };
+}
