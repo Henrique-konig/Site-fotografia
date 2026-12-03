@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { Galeria } from "@/components/Galeria";
+import { JsonLd } from "@/components/JsonLd";
 import { getSlugsTorneios, getTorneio } from "@/lib/conteudo";
 import { dataExtenso, dataISO } from "@/lib/formato";
 
@@ -17,7 +18,7 @@ export async function generateMetadata({ params }: PageProps<"/torneios/[slug]">
   const { slug } = await params;
   const t = await getTorneio(slug);
   if (!t) return { title: "Torneio não encontrado" };
-  const descricao = `Fotos do ${t.nome} — ${t.cidade}, ${dataExtenso(t.data)}.`;
+  const descricao = `Fotos: ${t.nome} — ${t.cidade}, ${dataExtenso(t.data)}.`;
   return {
     title: t.nome,
     description: descricao,
@@ -40,8 +41,18 @@ async function Conteudo({ params }: { params: PageProps<"/torneios/[slug]">["par
   const t = await getTorneio(slug);
   if (!t) notFound();
 
+  const evento = {
+    "@context": "https://schema.org",
+    "@type": "SportsEvent",
+    name: t.nome,
+    startDate: dataISO(t.data),
+    sport: "Futebol",
+    location: { "@type": "Place", name: t.local ?? t.cidade, address: t.cidade },
+    ...(t.capaUrl && { image: t.capaUrl }),
+  };
   return (
     <article>
+      <JsonLd dados={evento} />
       <header className="relative isolate overflow-hidden bg-tinta text-papel">
         {t.capaUrl && (
           <Image src={t.capaUrl} alt="" fill preload sizes="100vw" className="-z-10 object-cover opacity-60" />
