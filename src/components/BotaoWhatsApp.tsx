@@ -4,7 +4,7 @@ export function BotaoWhatsApp({ numero }: { numero: string }) {
   return (
     <a
       href={linkWhatsApp(numero, "Olá! Vim pelo site e quero um orçamento.")}
-      className="fixed right-4 bottom-4 z-40 flex size-14 items-center justify-center rounded-full bg-tinta text-papel shadow-lg transition-transform hover:scale-105 active:scale-95"
+      className="fixed right-4 bottom-4 z-40 flex size-14 items-center justify-center rounded-full bg-osso text-noite shadow-[0_8px_30px_rgba(0,0,0,0.5)] ring-2 ring-violeta/80 transition-transform hover:scale-105 active:scale-95"
       aria-label="Conversar no WhatsApp"
       rel="noopener"
     >

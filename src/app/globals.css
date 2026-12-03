@@ -1,46 +1,77 @@
 @import "tailwindcss";
 
-/* Paleta provisória — trocar quando chegarem as cores da marca [PENDENTE] */
 @theme {
-  --color-papel: #f6f5f2;   /* fundo */
-  --color-tinta: #111111;   /* texto */
-  --color-cinza: #5a5a55;   /* texto secundário (AA sobre papel) */
-  --color-linha: #dddcd6;   /* bordas */
-  --color-destaque: #c2410c; /* única cor de destaque (AA com branco) */
+  /* Painel /admin (claro) */
+  --color-papel: #f6f5f2;
+  --color-tinta: #111111;
+  --color-cinza: #5a5a55;
+  --color-linha: #dddcd6;
+  --color-destaque: #c2410c;
   --color-destaque-escuro: #9a3412;
 
-  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  /* Site público (escuro) */
+  --color-noite: #09060f;
+  --color-carvao: #130d1e;
+  --color-grafite: #1f1631;
+  --color-osso: #f5f2fb;
+  --color-bruma: #aea6c0;
+  --color-violeta: #b18cff;
+  --color-ameixa: #3b1d6e;
+  --color-erro: #ff8fa8;
 
-  /* Escala de texto: 14 / 16 / 20 / 28 / 40 / 64 */
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-instrument), ui-serif, Georgia, serif;
+
   --text-sm: 0.875rem;
   --text-base: 1rem;
   --text-lg: 1.25rem;
   --text-xl: 1.75rem;
-  --text-2xl: clamp(1.75rem, 1rem + 3vw, 2.5rem);
+  --text-2xl: clamp(1.75rem, 1rem + 3vw, 2.75rem);
   --text-3xl: clamp(2.5rem, 1.25rem + 5vw, 4rem);
+
+  --animate-faixa: faixa 45s linear infinite;
+  @keyframes faixa {
+    to { transform: translateX(-50%); }
+  }
+}
+
+:root {
+  --foco: var(--color-violeta);
+  --btn-bg: var(--color-violeta);
+  --btn-bg-hover: #c7a9ff;
+  --btn-fg: var(--color-noite);
+  --btn-sec: var(--color-osso);
+  --btn-sec-fg: var(--color-noite);
+}
+/* Painel mantém a paleta clara */
+.admin {
+  --foco: var(--color-destaque);
+  --btn-bg: var(--color-destaque);
+  --btn-bg-hover: var(--color-destaque-escuro);
+  --btn-fg: #fff;
+  --btn-sec: var(--color-tinta);
+  --btn-sec-fg: var(--color-papel);
 }
 
 @layer base {
   html {
-    background: var(--color-papel);
-    color: var(--color-tinta);
+    background: var(--color-noite);
+    color: var(--color-osso);
     -webkit-text-size-adjust: 100%;
   }
-  body {
-    font-family: var(--font-sans);
-  }
-  /* Títulos: Archivo larga e pesada */
+  body { font-family: var(--font-sans); }
   h1, h2, h3, .titulo {
     font-stretch: 125%;
     font-weight: 800;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.015em;
     line-height: 1.05;
     text-wrap: balance;
   }
   :focus-visible {
-    outline: 3px solid var(--color-destaque);
-    outline-offset: 2px;
+    outline: 3px solid var(--foco);
+    outline-offset: 3px;
   }
+  ::selection { background: var(--color-violeta); color: var(--color-noite); }
 }
 
 @layer components {
@@ -53,14 +84,26 @@
     padding: 0.625rem 1.25rem;
     font-weight: 700;
     border-radius: 999px;
-    transition: background-color 150ms, color 150ms, transform 150ms;
+    transition: background-color 180ms, color 180ms, border-color 180ms, transform 180ms, box-shadow 180ms;
   }
   .btn:active { transform: scale(0.97); }
-  .btn-principal { background: var(--color-destaque); color: #fff; }
-  .btn-principal:hover { background: var(--color-destaque-escuro); }
-  .btn-secundario { border: 2px solid var(--color-tinta); }
-  .btn-secundario:hover { background: var(--color-tinta); color: var(--color-papel); }
+  .btn-grande { min-height: 56px; padding: 0.875rem 1.75rem; font-size: 1.125rem; }
+  .btn-principal { background: var(--btn-bg); color: var(--btn-fg); }
+  .btn-principal:hover { background: var(--btn-bg-hover); }
+  .btn-secundario { border: 2px solid var(--btn-sec); }
+  .btn-secundario:hover { background: var(--btn-sec); color: var(--btn-sec-fg); }
+
+  .rotulo {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+  .entra { animation: entra 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .entra-2 { animation-delay: 0.1s; }
+  .entra-3 { animation-delay: 0.2s; }
 }
+@keyframes entra { from { transform: translateY(18px); } }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -69,4 +112,5 @@
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+  .faixa-trilha { animation: none !important; }
 }

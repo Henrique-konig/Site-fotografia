@@ -1,27 +1,27 @@
 import Link from "next/link";
 
 export function Rodape({ nome, instagram }: { nome: string; instagram: string }) {
+  const link = "flex min-h-11 items-center rounded-full px-3 text-bruma transition-colors hover:text-osso";
   return (
-    // pb-24 no celular: espaço para o botão flutuante não cobrir o rodapé
-    <footer className="mt-auto border-t border-linha pb-24 md:pb-8">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 pt-8 text-sm text-cinza md:px-8">
-        <p>© {nome}</p>
-        <ul className="flex gap-2">
-          <li>
-            {instagram ? (
-              <a href={`https://instagram.com/${instagram}`} className="flex min-h-11 items-center px-2 hover:text-tinta" rel="noopener">
-                Instagram
-              </a>
-            ) : (
-              <span className="flex min-h-11 items-center px-2">Instagram [PENDENTE]</span>
-            )}
-          </li>
-          <li>
-            <Link href="/privacidade" className="flex min-h-11 items-center px-2 hover:text-tinta">
-              Privacidade e uso de imagem
-            </Link>
-          </li>
-        </ul>
+    // pb-28 no celular: espaço para o botão flutuante não cobrir os links
+    <footer className="relative mt-24 overflow-hidden border-t border-white/10 pb-28 md:pb-10">
+      <div className="mx-auto max-w-7xl px-4 pt-12 md:px-8">
+        <p className="titulo text-[clamp(2.25rem,9vw,7rem)] leading-none text-white/[0.07] select-none" aria-hidden="true">
+          {nome}
+        </p>
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 text-sm">
+          <p className="text-bruma">© {nome}</p>
+          <ul className="-mx-3 flex flex-wrap">
+            <li>
+              {instagram ? (
+                <a href={`https://instagram.com/${instagram}`} className={link} rel="noopener">Instagram</a>
+              ) : (
+                <span className={link}>Instagram [PENDENTE]</span>
+              )}
+            </li>
+            <li><Link href="/privacidade" className={link}>Privacidade e uso de imagem</Link></li>
+          </ul>
+        </div>
       </div>
     </footer>
   );

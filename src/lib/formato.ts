@@ -10,3 +10,8 @@ export function numeroPagina(v: string | string[] | undefined) {
 export function textoParam(v: string | string[] | undefined, max = 80) {
   return (Array.isArray(v) ? v[0] : v ?? "").slice(0, max);
 }
+
+const fmtDia = new Intl.DateTimeFormat("pt-BR", { day: "2-digit", timeZone: "UTC" });
+const fmtMes = new Intl.DateTimeFormat("pt-BR", { month: "short", timeZone: "UTC" });
+export const diaDoMes = (d: Date) => fmtDia.format(d);
+export const mesCurto = (d: Date) => fmtMes.format(d).replace(".", "");

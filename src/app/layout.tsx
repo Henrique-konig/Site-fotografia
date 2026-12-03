@@ -1,5 +1,5 @@
-import type { Metadata } from "next";
-import { Archivo } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Archivo, Instrument_Serif } from "next/font/google";
 import { getConfiguracao } from "@/lib/conteudo";
 import { SITE_URL } from "@/lib/url";
 import "./globals.css";
@@ -9,6 +9,15 @@ const archivo = Archivo({
   axes: ["wdth"],
   variable: "--font-archivo",
 });
+
+const instrument = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-instrument",
+});
+
+export const viewport: Viewport = { themeColor: "#09060f" };
 
 export async function generateMetadata(): Promise<Metadata> {
   const site = await getConfiguracao();
@@ -30,7 +39,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="pt-BR" className={`${archivo.variable} antialiased`}>
+    <html lang="pt-BR" className={`${archivo.variable} ${instrument.variable} antialiased`}>
       <body className="flex min-h-dvh flex-col">{children}</body>
     </html>
   );
