@@ -14,7 +14,7 @@ const A = 576;
 async function main() {
   await db.configuracao.upsert({ where: { id: 1 }, update: {}, create: { id: 1 } });
 
-  const nomesCategorias = ["Torneios", "Times", "Ensaios", "Aniversários"];
+  const nomesCategorias = ["Torneios", "Times", "Ensaios", "Retratos", "Aniversários"];
   const categorias = await Promise.all(
     nomesCategorias.map((nome, ordem) =>
       db.categoria.upsert({

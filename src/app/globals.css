@@ -159,6 +159,8 @@
   @keyframes progresso { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 }
 
+[data-faixa][data-pausada="true"] .faixa-trilha, .faixa-trilha:hover { animation-play-state: paused; }
+
 /* Faixa com bordas esmaecidas */
 .faixa-mascara { mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
 
@@ -171,7 +173,8 @@
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-  .faixa-trilha { animation: none !important; }
+  /* A faixa roda sempre (tem botão de pausar); o resto do movimento é desligado */
+  .faixa-trilha { animation-duration: 45s !important; animation-iteration-count: infinite !important; }
   .progresso { display: none !important; }
   .pre-revelar { opacity: 1 !important; transform: none !important; }
 }

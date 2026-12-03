@@ -21,10 +21,10 @@ export const viewport: Viewport = { themeColor: "#09060f" };
 
 export async function generateMetadata(): Promise<Metadata> {
   const site = await getConfiguracao();
-  const descricao = `Fotos de torneios de futebol e ensaios sob encomenda em ${site.cidade}. Ache seu torneio ou peça um orçamento.`;
+  const descricao = `Ensaios, eventos, retratos e coberturas esportivas sob encomenda em ${site.cidade}. Veja o portfólio ou peça um orçamento.`;
   return {
     metadataBase: new URL(SITE_URL),
-    title: { default: `${site.nome} — Fotografia esportiva`, template: `%s · ${site.nome}` },
+    title: { default: `${site.nome} — Fotografia profissional`, template: `%s · ${site.nome}` },
     description: descricao,
     alternates: { canonical: "/" },
     openGraph: {

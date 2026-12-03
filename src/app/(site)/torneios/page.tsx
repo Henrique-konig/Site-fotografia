@@ -8,16 +8,16 @@ import { listarTorneios } from "@/lib/conteudo";
 import { numeroPagina, textoParam } from "@/lib/formato";
 
 export const metadata: Metadata = {
-  title: "Torneios",
-  description: "Encontre seu torneio e veja as fotos.",
+  title: "Eventos e torneios",
+  description: "Encontre seu evento ou torneio e veja as fotos.",
   alternates: { canonical: "/torneios" },
 };
 
 export default function Torneios({ searchParams }: PageProps<"/torneios">) {
   return (
     <>
-      <CabecalhoPagina rotulo="Achar meu torneio" titulo={<>Todos os <em className="font-serif font-normal text-violeta">torneios</em></>}>
-        Busque pelo nome ou pela cidade e toque em “Ver e comprar fotos”.
+      <CabecalhoPagina rotulo="Eventos" titulo={<>Todos os <em className="degrade font-serif font-normal">eventos</em></>}>
+        Participou de um torneio ou evento? Busque pelo nome ou pela cidade e toque em “Ver e comprar fotos”.
       </CabecalhoPagina>
       <div className="mx-auto max-w-7xl px-4 py-10 md:px-8 md:py-14">
         <Suspense fallback={<EsqueletoLista />}>
