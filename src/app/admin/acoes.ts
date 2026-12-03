@@ -74,6 +74,40 @@ export async function salvarFoto(_: EstadoForm, fd: FormData): Promise<EstadoFor
   redirect(`/admin/fotos?salvo=1${r.data.torneioId ? `&torneio=${r.data.torneioId}` : ""}`);
 }
 
+export type ResultadoLote = { ok: boolean; salvas: number; mensagem: string };
+
+// Salva várias fotos já enviadas. Cada uma passa pela MESMA validação da foto avulsa (inclui a trava de menor).
+export async function salvarLote(entrada: {
+  fotos: { url: string; largura: number; altura: number }[];
+  alt: string; torneioId: string; categoriaId: string; menorIdentificavel: string; autorizacaoConfirmada: boolean; publicada: boolean;
+}): Promise<ResultadoLote> {
+  await exigirAdmin();
+  if (!Array.isArray(entrada?.fotos) || entrada.fotos.length === 0) return { ok: false, salvas: 0, mensagem: "Nenhuma foto para salvar." };
+  if (entrada.fotos.length > 40) return { ok: false, salvas: 0, mensagem: "Envie no máximo 40 fotos por vez." };
+
+  let base = String(entrada.alt ?? "").trim();
+  if (!base) {
+    const t = id(entrada.torneioId) ? await db.torneio.findUnique({ where: { id: entrada.torneioId }, select: { nome: true } }) : null;
+    base = t ? `Foto de ${t.nome}` : "Foto do portfólio";
+  }
+  const itens = [];
+  for (const [i, f] of entrada.fotos.entries()) {
+    const r = esquemaFoto.safeParse({
+      url: f.url, largura: f.largura, altura: f.altura,
+      alt: `${base.slice(0, 190)} ${i + 1}`.trim(),
+      torneioId: entrada.torneioId, categoriaId: entrada.categoriaId,
+      menorIdentificavel: entrada.menorIdentificavel,
+      autorizacaoConfirmada: entrada.autorizacaoConfirmada ? "on" : "",
+      publicada: entrada.publicada ? "on" : "", destaque: "", ordem: "0",
+    });
+    if (!r.success) return { ok: false, salvas: 0, mensagem: errosDoZod(r.error).erros ? Object.values(errosDoZod(r.error).erros!)[0] : "Dados inválidos." };
+    itens.push(r.data);
+  }
+  await db.foto.createMany({ data: itens });
+  updateTag(TAGS.fotos);
+  return { ok: true, salvas: itens.length, mensagem: `${itens.length} foto(s) salva(s).` };
+}
+
 export async function alternarFoto(fd: FormData) {
   await exigirAdmin();
   const fotoId = id(fd.get("id"));

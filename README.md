@@ -42,7 +42,7 @@ Use um banco **novo**, só para este site. Não conecte um banco de outro projet
 1. No painel do Cloudinary, copie o **Cloud name** (aparece no topo do Dashboard). Ele vai em `NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME`.
 2. Suba as fotos pelo próprio Cloudinary (Media Library → Upload).
 3. Para usar uma foto no site: abra a foto no Cloudinary, copie a **URL** (começa com `https://res.cloudinary.com/SEU-CLOUD-NAME/image/upload/...`) e cole no painel do site. O painel mostra a prévia e mede o tamanho sozinho.
-4. **Enviar a foto direto pelo painel (opcional):** no Cloudinary vá em *Settings → API Keys*, copie a **API Key** e o **API Secret** e coloque em `CLOUDINARY_API_KEY` e `CLOUDINARY_API_SECRET` (no `.env` e na Vercel). O segredo nunca vai no Git nem em print. Sem essas duas variáveis o painel avisa e você usa o link normalmente. A foto é reduzida no navegador (máx. 2400 px, sem GPS) antes de subir.
+4. **Enviar a foto direto pelo painel (opcional):** no Cloudinary vá em *Settings → API Keys*, copie a **API Key** e o **API Secret** e coloque em `CLOUDINARY_API_KEY` e `CLOUDINARY_API_SECRET` (no `.env` e na Vercel). O segredo nunca vai no Git nem em print. Sem essas duas variáveis o painel avisa e você usa o link normalmente. A foto é reduzida no navegador (máx. 2400 px, sem GPS) antes de subir. Em **Fotos → Adicionar foto** há também o envio de **várias fotos de uma vez** (até 40; entram como rascunho por padrão, para você revisar antes de publicar).
 4. O site só aceita URLs da sua conta. O próprio Cloudinary entrega cada foto no tamanho e formato certos para cada tela (`f_auto`, `q_auto`, `w_`).
 
 ## 4. Rodar no seu computador
