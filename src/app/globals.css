@@ -29,6 +29,12 @@
   --text-2xl: clamp(1.75rem, 1rem + 3vw, 2.75rem);
   --text-3xl: clamp(2.5rem, 1.25rem + 5vw, 4rem);
 
+  --animate-deriva: deriva 22s ease-in-out infinite alternate;
+  --animate-deriva-2: deriva 28s ease-in-out -9s infinite alternate-reverse;
+  @keyframes deriva {
+    from { transform: translate3d(-6%, -4%, 0) scale(1); }
+    to { transform: translate3d(8%, 6%, 0) scale(1.25); }
+  }
   --animate-faixa: faixa 45s linear infinite;
   @keyframes faixa {
     to { transform: translateX(-50%); }
@@ -93,6 +99,15 @@
   .btn-secundario { border: 2px solid var(--btn-sec); }
   .btn-secundario:hover { background: var(--btn-sec); color: var(--btn-sec-fg); }
 
+  .btn-principal { position: relative; overflow: hidden; isolation: isolate; }
+  .btn-principal:hover { box-shadow: 0 10px 32px -8px color-mix(in srgb, var(--btn-bg) 70%, transparent); transform: translateY(-1px); }
+  .btn-principal::after {
+    content: ""; position: absolute; inset: 0; z-index: -1;
+    background: linear-gradient(110deg, transparent 35%, rgb(255 255 255 / 0.35) 50%, transparent 65%);
+    transform: translateX(-120%); transition: transform 600ms;
+  }
+  .btn-principal:hover::after { transform: translateX(120%); }
+
   .rotulo {
     font-size: 0.8125rem;
     font-weight: 700;
@@ -103,6 +118,50 @@
   .entra-2 { animation-delay: 0.1s; }
   .entra-3 { animation-delay: 0.2s; }
 }
+/* Texto em degradê (cor sólida de reserva) */
+.degrade {
+  color: var(--color-violeta);
+  background-image: linear-gradient(95deg, #c9b0ff 0%, #a07bff 45%, #ff9bdc 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Granulado de filme sobre o hero */
+.grao::after {
+  content: ""; position: absolute; inset: 0; z-index: -5; pointer-events: none; opacity: 0.07; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Holofote que segue o mouse (só dispositivos com hover) */
+.holofote { position: relative; }
+@media (hover: hover) {
+  .holofote::before {
+    content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; pointer-events: none; opacity: 0;
+    transition: opacity 300ms;
+    background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgb(177 140 255 / 0.22), transparent 65%);
+  }
+  .holofote:hover::before { opacity: 1; }
+}
+
+/* Revelar ao rolar */
+.pre-revelar { opacity: 0; transform: translateY(28px); }
+.pre-revelar.revelado { opacity: 1; transform: none; transition: opacity 700ms cubic-bezier(0.2,0.7,0.2,1), transform 700ms cubic-bezier(0.2,0.7,0.2,1); transition-delay: var(--atraso, 0ms); }
+
+/* Barra de progresso de rolagem (só onde há animation-timeline) */
+.progresso { display: none; }
+@supports (animation-timeline: scroll()) {
+  .progresso {
+    display: block; position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 60; transform-origin: 0 50%;
+    background: linear-gradient(90deg, #b18cff, #ff9bdc);
+    animation: progresso linear both; animation-timeline: scroll(root);
+  }
+  @keyframes progresso { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+}
+
+/* Faixa com bordas esmaecidas */
+.faixa-mascara { mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+
 @keyframes entra { from { transform: translateY(18px); } }
 
 @media (prefers-reduced-motion: reduce) {
@@ -113,4 +172,11 @@
     scroll-behavior: auto !important;
   }
   .faixa-trilha { animation: none !important; }
+  .progresso { display: none !important; }
+  .pre-revelar { opacity: 1 !important; transform: none !important; }
+}
+
+@media print {
+  .pre-revelar { opacity: 1 !important; transform: none !important; }
+  .progresso { display: none !important; }
 }

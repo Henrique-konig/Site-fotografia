@@ -1,6 +1,7 @@
 import { Cabecalho } from "@/components/Cabecalho";
 import { Rodape } from "@/components/Rodape";
 import { BotaoWhatsApp } from "@/components/BotaoWhatsApp";
+import { Efeitos } from "@/components/Efeitos";
 import { JsonLd } from "@/components/JsonLd";
 import { getConfiguracao } from "@/lib/conteudo";
 import { SITE_URL } from "@/lib/url";
@@ -22,6 +23,7 @@ export default async function SiteLayout({ children }: LayoutProps<"/">) {
   return (
     <>
       <JsonLd dados={negocio} />
+      <Efeitos />
       <Cabecalho nome={site.nome} />
       <main id="conteudo" className="flex-1">
         {children}
