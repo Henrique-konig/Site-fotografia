@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState, startTransition, useState } from "react";
+import { assinarUpload } from "@/app/admin/upload";
 import type { EstadoForm } from "@/lib/validacao";
 
 type Acao = (estado: EstadoForm, fd: FormData) => Promise<EstadoForm>;
@@ -64,13 +65,62 @@ export function CampoImagem({
   const [valor, setValor] = useState(url ?? "");
   const [dim, setDim] = useState({ l: largura ?? "", a: altura ?? "" });
   const [falhou, setFalhou] = useState(false);
+  const [envio, setEnvio] = useState<{ estado: "parado" | "enviando"; erro?: string }>({ estado: "parado" });
+
+  async function enviar(arquivo: File) {
+    if (!arquivo.type.startsWith("image/")) return setEnvio({ estado: "parado", erro: "Escolha um arquivo de imagem (JPG, PNG ou WebP)." });
+    setEnvio({ estado: "enviando" });
+    try {
+      const ass = await assinarUpload();
+      if (!ass.ok) return setEnvio({ estado: "parado", erro: ass.erro });
+      const reduzida = await reduzir(arquivo);
+      const fd = new FormData();
+      fd.set("file", reduzida);
+      fd.set("api_key", ass.apiKey);
+      fd.set("timestamp", String(ass.timestamp));
+      fd.set("folder", ass.folder);
+      fd.set("allowed_formats", ass.allowedFormats);
+      fd.set("signature", ass.assinatura);
+      const r = await fetch(`https://api.cloudinary.com/v1_1/${ass.cloud}/image/upload`, { method: "POST", body: fd });
+      const j = await r.json();
+      if (!r.ok || !j.secure_url) throw new Error(j?.error?.message ?? "Falha no envio.");
+      setValor(j.secure_url);
+      setDim({ l: j.width, a: j.height });
+      setFalhou(false);
+      setEnvio({ estado: "parado" });
+    } catch (e) {
+      setEnvio({ estado: "parado", erro: `Não consegui enviar: ${e instanceof Error ? e.message : "erro desconhecido"}. Tente de novo ou cole o link.` });
+    }
+  }
+
   return (
     <div>
+      <div className="mb-4 rounded-lg border-2 border-dashed border-linha p-4">
+        <label htmlFor={`${nomes.u}-arquivo`} className="font-semibold">Enviar foto do computador ou celular</label>
+        <input
+          id={`${nomes.u}-arquivo`}
+          type="file"
+          accept="image/jpeg,image/png,image/webp,image/avif"
+          disabled={envio.estado === "enviando"}
+          onChange={(e) => {
+            const f = e.target.files?.[0];
+            if (f) void enviar(f);
+            e.target.value = "";
+          }}
+          className="mt-2 block min-h-11 w-full text-sm file:mr-3 file:min-h-11 file:rounded-full file:border-0 file:bg-violeta file:px-5 file:font-bold file:text-noite"
+        />
+        <p className="mt-2 text-sm text-cinza" aria-live="polite">
+          {envio.estado === "enviando"
+            ? "Enviando… (a foto é reduzida para no máximo 2400 px antes de subir)"
+            : "A foto é reduzida (máx. 2400 px) e o GPS é removido antes de subir. Ou use o link abaixo."}
+        </p>
+        {envio.erro && <p role="alert" className="mt-1 text-sm font-semibold text-destaque">{envio.erro}</p>}
+      </div>
       <Campo
         nome={nomes.u}
         rotulo={rotulo}
         erro={erro ?? (falhou ? "Não consegui abrir essa imagem. Confira o link." : undefined)}
-        ajuda="Cole o link direto da foto (Cloudinary ou qualquer outro site que mostre a imagem). Só no Cloudinary a marca d'água automática funciona."
+        ajuda="Ou cole o link direto da foto (Cloudinary ou outro site). Só no Cloudinary a marca d'água automática funciona."
         type="url"
         inputMode="url"
         required={obrigatorio}
@@ -106,4 +156,19 @@ export function BotaoExcluir({ acao, id, texto = "Excluir", pergunta }: { acao: 
       <button type="submit" className="btn border-2 border-destaque text-destaque hover:bg-destaque hover:text-noite">{texto}</button>
     </form>
   );
+}
+
+// Reduz no navegador: lado maior ≤ 2400 px, JPEG. Cabe no limite do plano grátis, tira EXIF/GPS e evita subir o original.
+async function reduzir(arquivo: File): Promise<Blob> {
+  const MAX = 2400;
+  const bmp = await createImageBitmap(arquivo);
+  const escala = Math.min(1, MAX / Math.max(bmp.width, bmp.height));
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.round(bmp.width * escala);
+  canvas.height = Math.round(bmp.height * escala);
+  const ctx = canvas.getContext("2d");
+  if (!ctx) throw new Error("Seu navegador não conseguiu preparar a foto.");
+  ctx.drawImage(bmp, 0, 0, canvas.width, canvas.height);
+  bmp.close();
+  return await new Promise<Blob>((ok, erro) => canvas.toBlob((b) => (b ? ok(b) : erro(new Error("Não consegui reduzir a foto."))), "image/jpeg", 0.9));
 }
