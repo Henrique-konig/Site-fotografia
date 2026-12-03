@@ -40,7 +40,7 @@ async function Resultados({ searchParams }: { searchParams: PageProps<"/torneios
           <p className="sr-only" aria-live="polite">{total} torneios encontrados</p>
           <ul className="mt-6 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
             {torneios.map((t, i) => (
-              <li key={t.id}><CardTorneio t={t} preload={i === 0} /></li>
+              <li key={t.id}><CardTorneio t={t} preload={i === 0} nivel={2} /></li>
             ))}
           </ul>
         </>

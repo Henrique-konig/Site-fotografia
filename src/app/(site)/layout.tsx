@@ -1,12 +1,27 @@
 import { Cabecalho } from "@/components/Cabecalho";
 import { Rodape } from "@/components/Rodape";
 import { BotaoWhatsApp } from "@/components/BotaoWhatsApp";
+import { JsonLd } from "@/components/JsonLd";
 import { getConfiguracao } from "@/lib/conteudo";
+import { SITE_URL } from "@/lib/url";
 
 export default async function SiteLayout({ children }: LayoutProps<"/">) {
   const site = await getConfiguracao();
+  // Negócio local (schema.org). Sem endereço físico: atende na região informada.
+  const negocio = {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    name: site.nome,
+    description: "Fotografia de torneios de futebol e ensaios sob encomenda.",
+    url: SITE_URL,
+    areaServed: site.cidade,
+    ...(site.heroUrl && { image: site.heroUrl }),
+    ...(site.whatsapp && { telephone: `+${site.whatsapp}` }),
+    ...(site.instagram && { sameAs: [`https://instagram.com/${site.instagram}`] }),
+  };
   return (
     <>
+      <JsonLd dados={negocio} />
       <Cabecalho nome={site.nome} />
       <main id="conteudo" className="flex-1">
         {children}

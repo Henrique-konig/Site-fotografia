@@ -3,7 +3,8 @@ import Link from "next/link";
 import type { TorneioPublico } from "@/lib/conteudo";
 import { dataExtenso, dataISO } from "@/lib/formato";
 
-export function CardTorneio({ t, preload = false }: { t: TorneioPublico; preload?: boolean }) {
+export function CardTorneio({ t, preload = false, nivel = 3 }: { t: TorneioPublico; preload?: boolean; nivel?: 2 | 3 }) {
+  const Titulo = nivel === 2 ? "h2" : "h3";
   return (
     <Link href={`/torneios/${t.slug}`} className="group block rounded-lg focus-visible:outline-offset-4">
       <div className="relative aspect-[3/2] overflow-hidden rounded-lg bg-linha">
@@ -22,7 +23,7 @@ export function CardTorneio({ t, preload = false }: { t: TorneioPublico; preload
           </span>
         )}
       </div>
-      <h3 className="mt-3 text-lg group-hover:text-destaque">{t.nome}</h3>
+      <Titulo className="mt-3 text-lg group-hover:text-destaque">{t.nome}</Titulo>
       <p className="mt-1 text-sm text-cinza">
         {t.cidade} · <time dateTime={dataISO(t.data)}>{dataExtenso(t.data)}</time>
       </p>

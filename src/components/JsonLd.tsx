@@ -1,0 +1,4 @@
+// Escapa "<" para impedir injeção de HTML pelo conteúdo vindo do banco.
+export function JsonLd({ dados }: { dados: object }) {
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(dados).replace(/</g, "\\u003c") }} />;
+}
