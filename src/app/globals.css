@@ -49,14 +49,21 @@
   --btn-sec: var(--color-osso);
   --btn-sec-fg: var(--color-noite);
 }
-/* Painel mantém a paleta clara */
+/* Painel: mesmo tema escuro roxo do site (os tokens claros são invertidos neste escopo) */
 .admin {
-  --foco: var(--color-destaque);
-  --btn-bg: var(--color-destaque);
-  --btn-bg-hover: var(--color-destaque-escuro);
-  --btn-fg: #fff;
-  --btn-sec: var(--color-tinta);
-  --btn-sec-fg: var(--color-papel);
+  color-scheme: dark;
+  --color-papel: #09060f;
+  --color-tinta: #f5f2fb;
+  --color-cinza: #aea6c0;
+  --color-linha: #33264a;
+  --color-destaque: #ff8fa8; /* no painel, "destaque" é a cor de erro/ação perigosa */
+  --color-destaque-escuro: #ff6b8e;
+  --foco: var(--color-violeta);
+  --btn-bg: var(--color-violeta);
+  --btn-bg-hover: #c7a9ff;
+  --btn-fg: var(--color-noite);
+  --btn-sec: var(--color-osso);
+  --btn-sec-fg: var(--color-noite);
 }
 
 @layer base {

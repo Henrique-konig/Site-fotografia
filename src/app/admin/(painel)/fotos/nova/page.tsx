@@ -13,7 +13,7 @@ export default async function NovaFoto({ searchParams }: PageProps<"/admin/fotos
   return (
     <>
       <h1 className="mb-6 text-2xl">Adicionar foto</h1>
-      {sp.salvo && <p role="status" className="mb-6 rounded-lg bg-green-100 p-3 font-semibold text-green-900">Foto salva. Cole a próxima.</p>}
+      {sp.salvo && <p role="status" className="mb-6 rounded-lg bg-violeta/15 p-3 font-semibold text-osso">Foto salva. Cole a próxima.</p>}
       <FormFoto categorias={categorias} torneios={torneios} torneioInicial={textoParam(sp.torneio, 40)} categoriaInicial={textoParam(sp.categoria, 40)} />
     </>
   );

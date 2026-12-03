@@ -17,10 +17,10 @@ export default async function ListaTorneios() {
       {torneios.length === 0 && <p className="mt-8 text-cinza">Nenhum torneio ainda. Comece em “Novo torneio”.</p>}
       <ul className="mt-6 space-y-3">
         {torneios.map((t) => (
-          <li key={t.id} className="rounded-lg border-2 border-linha bg-white p-4">
+          <li key={t.id} className="rounded-lg border-2 border-linha bg-grafite p-4">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <h2 className="text-lg">{t.nome}</h2>
-              <span className={`rounded-full px-3 py-1 text-sm font-semibold ${t.publicado ? "bg-green-100 text-green-900" : "bg-linha text-cinza"}`}>
+              <span className={`rounded-full px-3 py-1 text-sm font-semibold ${t.publicado ? "bg-violeta/15 text-osso" : "bg-linha text-cinza"}`}>
                 {t.publicado ? "Publicado" : "Rascunho"}
               </span>
             </div>

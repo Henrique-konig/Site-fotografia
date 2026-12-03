@@ -13,9 +13,9 @@ export default async function EditarTorneio({ params, searchParams }: PageProps<
   return (
     <>
       <h1 className="text-2xl">Editar torneio</h1>
-      {sp.salvo && <p role="status" className="mt-4 rounded-lg bg-green-100 p-3 font-semibold text-green-900">Torneio salvo.</p>}
+      {sp.salvo && <p role="status" className="mt-4 rounded-lg bg-violeta/15 p-3 font-semibold text-osso">Torneio salvo.</p>}
       {sp.bloqueado && (
-        <p role="alert" className="mt-4 rounded-lg bg-orange-100 p-3 font-semibold text-destaque-escuro">
+        <p role="alert" className="mt-4 rounded-lg bg-destaque/15 p-3 font-semibold text-destaque-escuro">
           Não publicado: a capa mostra menor identificável sem autorização confirmada.
         </p>
       )}

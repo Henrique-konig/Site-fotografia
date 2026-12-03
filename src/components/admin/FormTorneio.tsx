@@ -31,7 +31,7 @@ export function FormTorneio({ t }: { t?: T }) {
         defaultValue={t?.linkVenda ?? ""}
         placeholder="https://…"
       />
-      <CampoImagem prefixo="capa" rotulo="Foto de capa (link do Cloudinary)" erro={e.capaUrl} url={t?.capaUrl} largura={t?.capaLargura} altura={t?.capaAltura} />
+      <CampoImagem prefixo="capa" rotulo="Foto de capa (link)" erro={e.capaUrl} url={t?.capaUrl} largura={t?.capaLargura} altura={t?.capaAltura} />
       <fieldset className="rounded-lg border-2 border-linha p-4">
         <legend className="px-1 font-semibold">Capa e menores de idade</legend>
         <Caixa nome="capaMenor" rotulo="A capa mostra criança ou adolescente identificável" defaultChecked={t?.capaMenor} />

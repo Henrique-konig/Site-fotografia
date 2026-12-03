@@ -11,10 +11,10 @@ export default async function Categorias() {
     <>
       <h1 className="text-2xl">Categorias</h1>
       <p className="mt-2 text-cinza">Aparecem como serviços na página inicial, como filtros no portfólio e como tipos no orçamento.</p>
-      <div className="mt-6 rounded-lg border-2 border-tinta bg-white p-4"><FormCategoria /></div>
+      <div className="mt-6 rounded-lg border-2 border-tinta bg-grafite p-4"><FormCategoria /></div>
       <ul className="mt-6 space-y-3">
         {categorias.map((c) => (
-          <li key={c.id} className="rounded-lg border-2 border-linha bg-white p-4">
+          <li key={c.id} className="rounded-lg border-2 border-linha bg-grafite p-4">
             <FormCategoria c={c} />
             <div className="mt-3 flex items-center justify-between gap-3">
               <p className="text-sm text-cinza">{c._count.fotos} fotos</p>

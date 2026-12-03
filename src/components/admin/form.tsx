@@ -19,7 +19,7 @@ export function useFormAcao(acao: Acao) {
 }
 
 export const classeCampo =
-  "mt-1 block min-h-12 w-full rounded-lg border-2 border-linha bg-white px-3 text-base focus:border-tinta focus:outline-none aria-invalid:border-destaque";
+  "mt-1 block min-h-12 w-full rounded-lg border-2 border-linha bg-grafite px-3 text-base focus:border-tinta focus:outline-none aria-invalid:border-destaque";
 
 export function Campo({
   nome, rotulo, erro, ajuda, children, ...props
@@ -50,13 +50,13 @@ export function Caixa({ nome, rotulo, erro, ...props }: { nome: string; rotulo: 
 export function Aviso({ estado }: { estado: EstadoForm }) {
   if (!estado.mensagem) return null;
   return (
-    <p role="status" className={`rounded-lg p-3 font-semibold ${estado.ok ? "bg-green-100 text-green-900" : "bg-orange-100 text-destaque-escuro"}`}>
+    <p role="status" className={`rounded-lg p-3 font-semibold ${estado.ok ? "bg-violeta/15 text-osso" : "bg-destaque/15 text-destaque-escuro"}`}>
       {estado.mensagem}
     </p>
   );
 }
 
-// Campo de URL do Cloudinary com prévia; mede largura/altura reais da foto (evita salto de layout no site).
+// Campo de URL da imagem com prévia; mede largura/altura reais da foto (evita salto de layout no site).
 export function CampoImagem({
   prefixo, rotulo, erro, url = "", largura, altura, obrigatorio = false,
 }: { prefixo: "url" | "capa" | "hero"; rotulo: string; erro?: string; url?: string | null; largura?: number | null; altura?: number | null; obrigatorio?: boolean }) {
@@ -70,7 +70,7 @@ export function CampoImagem({
         nome={nomes.u}
         rotulo={rotulo}
         erro={erro ?? (falhou ? "Não consegui abrir essa imagem. Confira o link." : undefined)}
-        ajuda="No Cloudinary, abra a foto e copie o link (URL) dela."
+        ajuda="Cole o link direto da foto (Cloudinary ou qualquer outro site que mostre a imagem). Só no Cloudinary a marca d'água automática funciona."
         type="url"
         inputMode="url"
         required={obrigatorio}
@@ -80,7 +80,7 @@ export function CampoImagem({
           setDim({ l: "", a: "" });
           setFalhou(false);
         }}
-        placeholder="https://res.cloudinary.com/…"
+        placeholder="https://…"
       />
       <input type="hidden" name={nomes.l} value={dim.l} />
       <input type="hidden" name={nomes.a} value={dim.a} />
@@ -103,7 +103,7 @@ export function BotaoExcluir({ acao, id, texto = "Excluir", pergunta }: { acao: 
   return (
     <form action={acao} onSubmit={(e) => { if (!confirm(pergunta)) e.preventDefault(); }}>
       <input type="hidden" name="id" value={id} />
-      <button type="submit" className="btn border-2 border-destaque text-destaque hover:bg-destaque hover:text-white">{texto}</button>
+      <button type="submit" className="btn border-2 border-destaque text-destaque hover:bg-destaque hover:text-noite">{texto}</button>
     </form>
   );
 }

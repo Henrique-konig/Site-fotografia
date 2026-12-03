@@ -32,10 +32,10 @@ export default async function ListaFotos({ searchParams }: PageProps<"/admin/fot
         <h1 className="text-2xl">Fotos</h1>
         <Link href={`/admin/fotos/nova${torneio ? `?torneio=${torneio}` : ""}`} className="btn btn-principal">+ Adicionar foto</Link>
       </div>
-      {sp.salvo && <p role="status" className="mt-4 rounded-lg bg-green-100 p-3 font-semibold text-green-900">Foto salva.</p>}
+      {sp.salvo && <p role="status" className="mt-4 rounded-lg bg-violeta/15 p-3 font-semibold text-osso">Foto salva.</p>}
       <form className="mt-6 flex flex-wrap items-end gap-2" action="/admin/fotos">
         <label className="w-full font-semibold sm:w-auto" htmlFor="torneio">Filtrar por torneio</label>
-        <select id="torneio" name="torneio" defaultValue={torneio} className="min-h-11 rounded-lg border-2 border-linha bg-white px-3">
+        <select id="torneio" name="torneio" defaultValue={torneio} className="min-h-11 rounded-lg border-2 border-linha bg-grafite px-3">
           <option value="">Todos</option>
           {torneios.map((t) => <option key={t.id} value={t.id}>{t.nome}</option>)}
         </select>
@@ -46,7 +46,7 @@ export default async function ListaFotos({ searchParams }: PageProps<"/admin/fot
         {fotos.map((f) => {
           const bloqueada = f.menorIdentificavel && !f.autorizacaoConfirmada;
           return (
-            <li key={f.id} className="flex flex-col gap-3 rounded-lg border-2 border-linha bg-white p-3 sm:flex-row">
+            <li key={f.id} className="flex flex-col gap-3 rounded-lg border-2 border-linha bg-grafite p-3 sm:flex-row">
               <Image src={f.url} alt={f.alt} width={f.largura} height={f.altura} sizes="160px" className="h-28 w-40 rounded object-cover" />
               <div className="flex-1">
                 <p className="font-semibold">{f.alt}</p>
@@ -64,7 +64,7 @@ export default async function ListaFotos({ searchParams }: PageProps<"/admin/fot
                     <input type="hidden" name="id" value={f.id} />
                     <button type="submit" className="btn btn-secundario">{f.publicada ? "Despublicar" : "Publicar"}</button>
                   </form>
-                  <BotaoExcluir acao={excluirFoto} id={f.id} pergunta="Excluir esta foto do site? (o arquivo no Cloudinary continua lá)" />
+                  <BotaoExcluir acao={excluirFoto} id={f.id} pergunta="Excluir esta foto do site? (o arquivo na hospedagem da imagem continua lá)" />
                 </div>
               </div>
             </li>
