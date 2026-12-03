@@ -6,7 +6,8 @@ import { Suspense } from "react";
 import { Galeria } from "@/components/Galeria";
 import { JsonLd } from "@/components/JsonLd";
 import { LinhasDeCampo } from "@/components/LinhasDeCampo";
-import { getSlugsTorneios, getTorneio } from "@/lib/conteudo";
+import { getConfiguracao, getSlugsTorneios, getTorneio } from "@/lib/conteudo";
+import { marcar, urlCloudinary } from "@/lib/marca-dagua";
 import { dataExtenso, dataISO } from "@/lib/formato";
 
 export async function generateStaticParams() {
@@ -17,14 +18,14 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/torneios/[slug]">): Promise<Metadata> {
   const { slug } = await params;
-  const t = await getTorneio(slug);
+  const [t, site] = await Promise.all([getTorneio(slug), getConfiguracao()]);
   if (!t) return { title: "Torneio não encontrado" };
   const descricao = `Fotos: ${t.nome} — ${t.cidade}, ${dataExtenso(t.data)}.`;
   return {
     title: t.nome,
     description: descricao,
     alternates: { canonical: `/torneios/${t.slug}` },
-    openGraph: { title: t.nome, description: descricao, images: t.capaUrl ? [t.capaUrl] : undefined },
+    openGraph: { title: t.nome, description: descricao, images: t.capaUrl ? [urlCloudinary(marcar(t.capaUrl, site.nome), 1200)] : undefined },
   };
 }
 
@@ -39,7 +40,7 @@ export default function PaginaTorneio({ params }: PageProps<"/torneios/[slug]">)
 
 async function Conteudo({ params }: { params: PageProps<"/torneios/[slug]">["params"] }) {
   const { slug } = await params;
-  const t = await getTorneio(slug);
+  const [t, site] = await Promise.all([getTorneio(slug), getConfiguracao()]);
   if (!t) notFound();
 
   const evento = {
@@ -48,14 +49,14 @@ async function Conteudo({ params }: { params: PageProps<"/torneios/[slug]">["par
     name: t.nome,
     startDate: dataISO(t.data),
     location: { "@type": "Place", name: t.local ?? t.cidade, address: t.cidade },
-    ...(t.capaUrl && { image: t.capaUrl }),
+    ...(t.capaUrl && { image: urlCloudinary(marcar(t.capaUrl, site.nome), 1200) }),
   };
   return (
     <article>
       <JsonLd dados={evento} />
       <header className="relative isolate overflow-hidden">
         {t.capaUrl ? (
-          <Image src={t.capaUrl} alt="" fill preload sizes="100vw" className="-z-10 object-cover" />
+          <Image src={marcar(t.capaUrl, site.nome)} alt="" fill preload sizes="100vw" className="-z-10 object-cover" />
         ) : (
           <>
             <div className="absolute inset-0 -z-10 bg-gradient-to-br from-ameixa to-noite" />
@@ -94,7 +95,7 @@ async function Conteudo({ params }: { params: PageProps<"/torneios/[slug]">["par
         <p className="rotulo text-violeta">Prévia</p>
         <h2 id="amostras" className="mt-3 mb-10 text-2xl">Amostras</h2>
         {t.fotos.length ? (
-          <Galeria fotos={t.fotos} />
+          <Galeria fotos={t.fotos.map((f) => ({ ...f, url: marcar(f.url, site.nome) }))} />
         ) : (
           <p className="rounded-2xl border border-dashed border-white/20 p-8 text-bruma">As amostras deste torneio ainda não foram publicadas.</p>
         )}

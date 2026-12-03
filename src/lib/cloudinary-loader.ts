@@ -1,20 +1,9 @@
 "use client";
 
-// Insere transformações do Cloudinary logo após "/upload/".
+import { urlCloudinary } from "@/lib/marca-dagua";
+
+// Transformações do Cloudinary logo após "/upload/" (e marca d'água quando a URL vem marcada).
 // URLs que não são do Cloudinary (ex.: /public) passam sem mudança.
-export default function cloudinaryLoader({
-  src,
-  width,
-  quality,
-}: {
-  src: string;
-  width: number;
-  quality?: number;
-}) {
-  const marcador = "/image/upload/";
-  if (!src.startsWith("https://res.cloudinary.com/") || !src.includes(marcador)) {
-    return src;
-  }
-  const params = `f_auto,q_${quality ?? "auto"},c_limit,w_${width}`;
-  return src.replace(marcador, `${marcador}${params}/`);
+export default function cloudinaryLoader({ src, width, quality }: { src: string; width: number; quality?: number }) {
+  return urlCloudinary(src, width, quality);
 }

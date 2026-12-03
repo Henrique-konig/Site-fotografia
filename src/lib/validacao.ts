@@ -1,15 +1,12 @@
 import { z } from "zod";
 
-const nomeCloud = () => process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME ?? "";
-
-// Só aceita imagens da conta Cloudinary do fotógrafo.
-export const urlCloudinary = z
+// Aceita o link de qualquer hospedagem de imagem (Cloudinary, outro serviço ou seu servidor), só https.
+// Marca d'água e otimização automáticas só funcionam com Cloudinary.
+export const urlImagem = z
   .string()
   .trim()
   .url("Cole o link completo da foto (começa com https://).")
-  .refine((u) => u.startsWith(`https://res.cloudinary.com/${nomeCloud()}/image/upload/`), {
-    error: () => `Use um link de imagem da sua conta Cloudinary (res.cloudinary.com/${nomeCloud()}/image/upload/…).`,
-  });
+  .refine((u) => u.startsWith("https://"), { error: () => "O link precisa começar com https://." });
 
 const texto = (min: number, max: number, msg: string) => z.string().trim().min(min, msg).max(max, `Use no máximo ${max} caracteres.`);
 const opcional = (max: number) => z.string().trim().max(max, `Use no máximo ${max} caracteres.`).transform((v) => v || null);
@@ -32,7 +29,7 @@ export const esquemaTorneio = z
     cidade: texto(2, 80, "Escreva a cidade."),
     local: opcional(120),
     data: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Escolha a data do torneio."),
-    capaUrl: z.union([z.literal(""), urlCloudinary]).transform((v) => v || null),
+    capaUrl: z.union([z.literal(""), urlImagem]).transform((v) => v || null),
     capaLargura: z.union([z.literal(""), dimensao]).transform((v) => (v === "" ? null : v)),
     capaAltura: z.union([z.literal(""), dimensao]).transform((v) => (v === "" ? null : v)),
     capaMenor: booleano,
@@ -50,7 +47,7 @@ export const esquemaTorneio = z
 
 export const esquemaFoto = z
   .object({
-    url: urlCloudinary,
+    url: urlImagem,
     largura: dimensao,
     altura: dimensao,
     alt: texto(5, 200, "Descreva a foto em poucas palavras (ex.: “goleiro defendendo pênalti”)."),
@@ -87,7 +84,7 @@ export const esquemaConfig = z.object({
   emailRemocao: z.union([z.literal(""), z.string().trim().email("E-mail inválido.")]),
   linkLoja: z.string().trim().max(500).refine((v) => !v || /^https:\/\/\S+$/.test(v), "O link precisa começar com https://"),
   textoSobre: texto(10, 5000, "Escreva o texto sobre você."),
-  heroUrl: z.union([z.literal(""), urlCloudinary]).transform((v) => v || null),
+  heroUrl: z.union([z.literal(""), urlImagem]).transform((v) => v || null),
   heroLargura: z.union([z.literal(""), dimensao]).transform((v) => (v === "" ? null : v)),
   heroAltura: z.union([z.literal(""), dimensao]).transform((v) => (v === "" ? null : v)),
   heroAlt: z.string().trim().max(200),

@@ -16,7 +16,7 @@ export default async function EditarFoto({ params, searchParams }: PageProps<"/a
     <>
       <h1 className="mb-6 text-2xl">Editar foto</h1>
       {sp.bloqueado && (
-        <p role="alert" className="mb-6 rounded-lg bg-orange-100 p-3 font-semibold text-destaque-escuro">
+        <p role="alert" className="mb-6 rounded-lg bg-destaque/15 p-3 font-semibold text-destaque-escuro">
           Não publicada: aparece menor identificável e a autorização não foi confirmada.
         </p>
       )}
