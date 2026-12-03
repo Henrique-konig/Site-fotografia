@@ -9,7 +9,7 @@ export function CardTorneio({ t, preload = false, nivel = 3 }: { t: TorneioPubli
   return (
     <Link
       href={`/torneios/${t.slug}`}
-      className="group block overflow-hidden rounded-2xl border border-white/10 bg-carvao transition duration-300 hover:-translate-y-1 hover:border-violeta/60"
+      className="group holofote block overflow-hidden rounded-2xl border border-white/10 bg-carvao transition duration-300 hover:-translate-y-1 hover:border-violeta/60"
     >
       <div className="relative aspect-[4/3] overflow-hidden bg-grafite">
         {t.capaUrl ? (

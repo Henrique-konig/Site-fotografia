@@ -25,7 +25,7 @@ export default async function Inicio() {
   return (
     <>
       {/* HERO */}
-      <section className="relative isolate flex min-h-[88svh] items-end overflow-hidden">
+      <section className="grao relative isolate flex min-h-[88svh] items-end overflow-hidden">
         {site.heroUrl ? (
           <>
             <Image src={site.heroUrl} alt={site.heroAlt} fill preload sizes="100vw" className="-z-10 object-cover" />
@@ -35,7 +35,8 @@ export default async function Inicio() {
         ) : (
           <>
             <div className="absolute inset-0 -z-10 bg-gradient-to-br from-ameixa via-noite to-noite" />
-            <div className="absolute -top-40 -right-40 -z-10 size-[620px] rounded-full bg-violeta/20 blur-3xl" aria-hidden="true" />
+            <div className="absolute -top-40 -right-40 -z-10 size-[620px] animate-deriva rounded-full bg-violeta/25 blur-3xl" aria-hidden="true" />
+            <div className="absolute -bottom-52 -left-32 -z-10 size-[520px] animate-deriva-2 rounded-full bg-[#ff4fc3]/15 blur-3xl" aria-hidden="true" />
             <LinhasDeCampo className="absolute inset-0 -z-10 size-full text-white/[0.07]" />
           </>
         )}
@@ -45,7 +46,7 @@ export default async function Inicio() {
             Fotografia esportiva
           </p>
           <h1 className="entra entra-2 max-w-5xl text-[clamp(2.6rem,10.5vw,8rem)] leading-[0.95] [font-stretch:112%]">
-            Seu jogo, <em className="font-serif font-normal text-violeta">registrado.</em>
+            Seu jogo, <em className="degrade font-serif font-normal">registrado.</em>
           </h1>
           <p className="entra entra-3 mt-6 max-w-xl text-lg text-osso/85 md:text-xl">
             Fotos de torneios de futebol e ensaios sob encomenda em {site.cidade}.
@@ -60,7 +61,7 @@ export default async function Inicio() {
       </section>
 
       {/* FAIXA */}
-      <div className="overflow-hidden border-y border-violeta bg-violeta py-3 text-noite" aria-hidden="true">
+      <div className="faixa-mascara overflow-hidden border-y border-violeta bg-violeta py-3 text-noite" aria-hidden="true">
         <div className="faixa-trilha flex w-max animate-faixa">
           {[0, 1].map((i) => (
             <ul key={i} className="flex shrink-0">
@@ -76,14 +77,14 @@ export default async function Inicio() {
       </div>
 
       {/* COMO FUNCIONA */}
-      <section className="mx-auto max-w-7xl px-4 py-20 md:px-8 md:py-28" aria-labelledby="como">
+      <section className="mx-auto max-w-7xl px-4 py-20 md:px-8 md:py-28" data-revelar aria-labelledby="como">
         <p className="rotulo text-violeta">Como funciona</p>
         <h2 id="como" className="mt-3 max-w-3xl text-2xl">
-          Do apito final à sua foto, <em className="font-serif font-normal text-violeta">em três toques</em>
+          Do apito final à sua foto, <em className="degrade font-serif font-normal">em três toques</em>
         </h2>
         <ol className="mt-12 grid gap-10 md:grid-cols-3 md:gap-8">
           {PASSOS.map((p, i) => (
-            <li key={p.titulo} className="border-t border-white/15 pt-6">
+            <li key={p.titulo} data-revelar style={{ "--atraso": `${i * 120}ms` } as React.CSSProperties} className="border-t border-white/15 pt-6">
               <span className="font-serif text-6xl leading-none text-violeta italic">{i + 1}</span>
               <h3 className="mt-4 text-xl">{p.titulo}</h3>
               <p className="mt-2 text-bruma">{p.texto}</p>
@@ -93,7 +94,7 @@ export default async function Inicio() {
       </section>
 
       {/* ÚLTIMOS TORNEIOS */}
-      <section className="mx-auto max-w-7xl px-4 pb-20 md:px-8 md:pb-28" aria-labelledby="ultimos">
+      <section className="mx-auto max-w-7xl px-4 pb-20 md:px-8 md:pb-28" data-revelar aria-labelledby="ultimos">
         <div className="flex items-end justify-between gap-4">
           <div>
             <p className="rotulo text-violeta">Fotos prontas</p>
@@ -119,7 +120,7 @@ export default async function Inicio() {
 
       {/* SERVIÇOS */}
       {categorias.length > 0 && (
-        <section className="mx-auto max-w-7xl px-4 pb-20 md:px-8 md:pb-28" aria-labelledby="servicos">
+        <section className="mx-auto max-w-7xl px-4 pb-20 md:px-8 md:pb-28" data-revelar aria-labelledby="servicos">
           <p className="rotulo text-violeta">Serviços</p>
           <h2 id="servicos" className="mt-3 text-2xl">O que eu fotografo</h2>
           <ul className="mt-10 grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-4">
@@ -127,7 +128,7 @@ export default async function Inicio() {
               <li key={c.id} className="min-w-0">
                 <Link
                   href={`/portfolio?categoria=${c.slug}`}
-                  className="group flex min-h-44 flex-col justify-between rounded-2xl border border-white/10 bg-carvao p-5 transition-colors duration-300 hover:border-violeta hover:bg-violeta hover:text-noite md:min-h-56"
+                  className="group holofote flex min-h-44 flex-col justify-between rounded-2xl border border-white/10 bg-carvao p-5 transition-colors duration-300 hover:border-violeta hover:bg-violeta hover:text-noite md:min-h-56"
                 >
                   <span className="font-serif text-3xl text-bruma italic transition-colors group-hover:text-noite/70">
                     {String(i + 1).padStart(2, "0")}
@@ -145,7 +146,7 @@ export default async function Inicio() {
 
       {/* DESTAQUES */}
       {destaques.length > 0 && (
-        <section className="mx-auto max-w-7xl px-4 pb-20 md:px-8 md:pb-28" aria-labelledby="destaques">
+        <section className="mx-auto max-w-7xl px-4 pb-20 md:px-8 md:pb-28" data-revelar aria-labelledby="destaques">
           <div className="mb-10 flex items-end justify-between gap-4">
             <div>
               <p className="rotulo text-violeta">Portfólio</p>
@@ -160,7 +161,7 @@ export default async function Inicio() {
       )}
 
       {/* CHAMADA FINAL */}
-      <section className="mx-auto max-w-7xl px-4 md:px-8">
+      <section data-revelar className="mx-auto max-w-7xl px-4 md:px-8">
         <div className="relative isolate overflow-hidden rounded-3xl bg-violeta p-8 text-noite md:p-16">
           <LinhasDeCampo className="absolute -right-24 -bottom-16 -z-10 w-[640px] text-noite/10" />
           <h2 className="max-w-3xl text-[clamp(2rem,6vw,4.25rem)]">
