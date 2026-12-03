@@ -19,7 +19,7 @@ export function FormFoto({ f, categorias, torneios, torneioInicial, categoriaIni
     <form onSubmit={onSubmit} className="space-y-5" noValidate>
       {f && <input type="hidden" name="id" value={f.id} />}
       <Aviso estado={estado} />
-      <CampoImagem prefixo="url" rotulo="Link da foto *" erro={e.url ?? e.largura} url={f?.url} largura={f?.largura} altura={f?.altura} obrigatorio />
+      <CampoImagem prefixo="url" rotulo="Foto *" erro={e.url ?? e.largura} url={f?.url} largura={f?.largura} altura={f?.altura} obrigatorio />
       <Campo
         nome="alt"
         rotulo="Descrição da foto *"
