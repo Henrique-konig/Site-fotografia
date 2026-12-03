@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: PageProps<"/torneios/[slug]">
 export default function PaginaTorneio({ params }: PageProps<"/torneios/[slug]">) {
   // params dentro de Suspense: torneios novos (fora do build) renderizam sem bloquear a página.
   return (
-    <Suspense fallback={<div className="h-[60svh] animate-pulse bg-carvao" aria-hidden="true" />}>
+    <Suspense fallback={<div className="min-h-svh animate-pulse bg-carvao" aria-hidden="true" />}>
       <Conteudo params={params} />
     </Suspense>
   );
