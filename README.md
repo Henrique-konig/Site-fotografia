@@ -8,16 +8,32 @@ Site para fotógrafo de torneios de futebol e ensaios sob encomenda. O visitante
 
 ## 1. O que você precisa
 
-- Node.js 22 ou mais novo
+- Node.js 22.9 ou mais novo (confira com `node -v`)
 - Conta grátis no [Neon](https://neon.tech) (banco de dados)
 - Conta grátis no [Cloudinary](https://cloudinary.com) (fotos)
 - Conta grátis na [Vercel](https://vercel.com) (publicação), ligada ao GitHub
 
 ## 2. Banco de dados (Neon)
 
-1. No Neon, crie um projeto (região mais próxima: `AWS São Paulo` se houver, senão `US East`).
+Use um banco **novo**, só para este site. Não conecte um banco de outro projeto: as tabelas podem se misturar.
+
+**Opção A, pela Vercel (mais simples):**
+
+1. No projeto da Vercel: **Storage → Create Database → Neon (Serverless Postgres)**. Escolha a região mais perto (São Paulo, se houver) e dê o nome `site-fotografia`.
+2. Na tela **Connect a Project**:
+   - **Environments:** marque Production e Preview (Development é opcional).
+   - **Create database branch for deployment:** deixe **desmarcado**. Um branch novo nasce sem tabelas e o build falha.
+   - **Custom Prefix:** escreva `DATABASE`. Assim a variável criada é `DATABASE_URL`, o nome que o site usa. Com o prefixo padrão (`STORAGE`), o site não acha o banco.
+   - **Sensitive:** pode deixar ligado. Os valores não aparecem mais no painel da Vercel; pegue-os no Neon (passo 3).
+3. Para o seu computador: em **Storage**, clique no banco, aba **.env.local** (ou **Open in Neon → Connect**, se estiverem ocultos), e copie:
+   - `DATABASE_URL` (host com `-pooler`): vai em `DATABASE_URL` no seu `.env`.
+   - `DATABASE_URL_UNPOOLED` (host sem `-pooler`): vai em `DIRECT_URL` no seu `.env`.
+
+**Opção B, direto no Neon:**
+
+1. Em [neon.tech](https://neon.tech), crie um projeto.
 2. Em **Connect**, copie duas URLs:
-   - **Com pool** (o host tem `-pooler`): vai em `DATABASE_URL`. O site usa esta.
+   - **Com pool** (host com `-pooler`): vai em `DATABASE_URL`. O site usa esta.
    - **Direta** (desligue "Connection pooling"; host sem `-pooler`): vai em `DIRECT_URL`. Só as migrations usam esta.
 3. Ambas terminam com `?sslmode=require`.
 
@@ -30,14 +46,42 @@ Site para fotógrafo de torneios de futebol e ensaios sob encomenda. O visitante
 
 ## 4. Rodar no seu computador
 
-```bash
+Rode **um comando por vez**, dentro da pasta do projeto.
+
+**Windows (PowerShell):**
+
+```powershell
+git pull
 npm install
-cp .env.example .env      # preencha os valores (veja abaixo)
+Copy-Item .env.example .env
+```
+
+Gere o segredo de login e copie o resultado para `BETTER_AUTH_SECRET` no `.env`:
+
+```powershell
+[Convert]::ToBase64String((1..32 | ForEach-Object { Get-Random -Max 256 }))
+```
+
+**Mac ou Linux:**
+
+```bash
+git pull
+npm install
+cp .env.example .env
+openssl rand -base64 32   # cole o resultado em BETTER_AUTH_SECRET
+```
+
+Abra o `.env` num editor e preencha as variáveis (tabela abaixo). Depois, em qualquer sistema:
+
+```bash
 npm run db:deploy         # cria as tabelas no banco
-npm run db:seed           # opcional: dados FICTÍCIOS para testar
 npm run admin:criar -- seu-email@exemplo.com   # cria o administrador (pede a senha)
+npm run db:seed           # opcional: dados FICTÍCIOS para testar
 npm run dev               # abre em http://localhost:3000
 ```
+
+> Erro "'prisma' não é reconhecido": faltou o `npm install`.
+> A senha do `admin:criar` aparece na tela enquanto você digita.
 
 Variáveis do `.env` (o `.env` nunca vai para o Git; o modelo está em `.env.example`):
 
@@ -46,7 +90,7 @@ Variáveis do `.env` (o `.env` nunca vai para o Git; o modelo está em `.env.exa
 | `DATABASE_URL` | URL do Neon **com pool** |
 | `DIRECT_URL` | URL do Neon **direta** (migrations) |
 | `NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME` | Cloud name do Cloudinary |
-| `BETTER_AUTH_SECRET` | Segredo aleatório. Gere com `openssl rand -base64 32` |
+| `BETTER_AUTH_SECRET` | Segredo aleatório (comando acima) |
 | `NEXT_PUBLIC_SITE_URL` | Endereço do site, sem barra no final. Local: `http://localhost:3000`. Produção: `https://seudominio.com.br` |
 
 > O seed cria torneios com "(FICTÍCIO)" no nome. Não rode o seed no banco de produção, ou apague esses torneios pelo painel depois.
@@ -80,14 +124,20 @@ As **categorias** viram os serviços da página inicial, os filtros do portfóli
 ## 6. Publicar na Vercel
 
 1. Na Vercel: **Add New → Project** → importe este repositório do GitHub.
-2. Em **Environment Variables**, cadastre as cinco variáveis da tabela acima, com `NEXT_PUBLIC_SITE_URL` igual ao endereço final (ex.: `https://seudominio.com.br`).
-3. **Antes do primeiro deploy**, crie as tabelas no banco de produção, no seu computador, com o `.env` apontando para o Neon de produção:
+2. Banco: siga a **Opção A** da seção 2 (cria `DATABASE_URL` no projeto). Se usou a Opção B, cadastre `DATABASE_URL` à mão.
+3. Em **Settings → Environment Variables**, cadastre também:
+   - `NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME`
+   - `BETTER_AUTH_SECRET`
+   - `NEXT_PUBLIC_SITE_URL` = endereço final, sem barra no fim (ex.: `https://seudominio.com.br`)
+
+   `DIRECT_URL` não precisa ir para a Vercel: só os comandos do seu computador usam.
+4. **Antes do primeiro deploy**, no seu computador, com o `.env` apontando para o banco de produção:
    ```bash
    npm run db:deploy
    npm run admin:criar -- seu-email@exemplo.com
    ```
-4. Clique em **Deploy**. O build lê o banco (as páginas são geradas com os dados), então o banco precisa estar acessível.
-5. Domínio: **Settings → Domains** → adicione o domínio e siga as instruções de DNS. Depois atualize `NEXT_PUBLIC_SITE_URL` e faça **Redeploy**.
+5. Clique em **Deploy** (ou **Redeploy**). O build lê o banco: sem as tabelas criadas, o deploy falha.
+6. Domínio: **Settings → Domains** → adicione o domínio e siga as instruções de DNS. Depois atualize `NEXT_PUBLIC_SITE_URL` e faça **Redeploy**.
 
 ### Quando houver migration nova
 
