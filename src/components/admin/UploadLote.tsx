@@ -112,9 +112,9 @@ export function UploadLote({ categorias, torneios, torneioInicial, categoriaInic
         </p>
       </div>
 
-      <Campo nome="lote_alt" rotulo="Descrição padrão (opcional)" ajuda="Vai em todas, com número no fim. Vazio: usa o nome do torneio. Ajuste uma a uma depois, em Fotos." maxLength={190} />
+      <Campo nome="lote_alt" rotulo="Descrição padrão (opcional)" ajuda="Vai em todas, com número no fim. Vazio: usa o nome do evento. Ajuste uma a uma depois, em Fotos." maxLength={190} />
       <div className="grid gap-5 sm:grid-cols-2">
-        <Campo nome="lote_torneio" rotulo="Torneio">
+        <Campo nome="lote_torneio" rotulo="Evento">
           <select id="lote_torneio" name="lote_torneio" defaultValue={torneioInicial ?? ""} className={classeCampo}>
             <option value="">Nenhum (só portfólio)</option>
             {torneios.map((t) => <option key={t.id} value={t.id}>{t.nome}</option>)}

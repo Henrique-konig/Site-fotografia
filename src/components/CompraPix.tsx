@@ -23,7 +23,7 @@ export function CompraPix({ venda, fotos, pedido, onFechar }: { venda: Venda; fo
   const codigoPix = payloadPix({ chave: venda.pix.chave, nome: venda.pix.nome, cidade: venda.pix.cidade, valorCentavos: total, txid: pedido });
   const mensagem =
     `Olá! Paguei por Pix. Pedido ${pedido}.\n` +
-    `Torneio: ${venda.torneio}\n` +
+    `Evento: ${venda.torneio}\n` +
     `Fotos (${fotos.length}): ${fotos.map((f) => f.rotulo).join(", ")}\n` +
     `Total: ${formatarReais(total)}\n` +
     `Vou anexar o comprovante aqui.`;

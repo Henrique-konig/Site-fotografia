@@ -8,16 +8,16 @@ import { listarTorneios } from "@/lib/conteudo";
 import { numeroPagina, textoParam } from "@/lib/formato";
 
 export const metadata: Metadata = {
-  title: "Eventos e torneios",
-  description: "Encontre seu evento ou torneio e veja as fotos.",
-  alternates: { canonical: "/torneios" },
+  title: "Eventos",
+  description: "Encontre seu evento e veja as fotos.",
+  alternates: { canonical: "/eventos" },
 };
 
-export default function Torneios({ searchParams }: PageProps<"/torneios">) {
+export default function Torneios({ searchParams }: PageProps<"/eventos">) {
   return (
     <>
       <CabecalhoPagina rotulo="Eventos" titulo={<>Todos os <em className="degrade font-serif font-normal">eventos</em></>}>
-        Participou de um torneio ou evento? Busque pelo nome ou pela cidade e toque em “Ver e comprar fotos”.
+        Participou de um evento? Busque pelo nome ou pela cidade e toque em “Ver e comprar fotos”.
       </CabecalhoPagina>
       <div className="mx-auto max-w-7xl px-4 py-10 md:px-8 md:py-14">
         <Suspense fallback={<EsqueletoLista />}>
@@ -28,7 +28,7 @@ export default function Torneios({ searchParams }: PageProps<"/torneios">) {
   );
 }
 
-async function Resultados({ searchParams }: { searchParams: PageProps<"/torneios">["searchParams"] }) {
+async function Resultados({ searchParams }: { searchParams: PageProps<"/eventos">["searchParams"] }) {
   const sp = await searchParams;
   const q = textoParam(sp.q);
   const pagina = numeroPagina(sp.pagina);
@@ -41,7 +41,7 @@ async function Resultados({ searchParams }: { searchParams: PageProps<"/torneios
       </div>
       {torneios.length ? (
         <>
-          <p className="sr-only" aria-live="polite">{total} torneios encontrados</p>
+          <p className="sr-only" aria-live="polite">{total} eventos encontrados</p>
           <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {torneios.map((t, i) => (
               <li key={t.id}><CardTorneio t={t} preload={i === 0} nivel={2} /></li>
@@ -50,14 +50,14 @@ async function Resultados({ searchParams }: { searchParams: PageProps<"/torneios
         </>
       ) : (
         <div className="mt-8 rounded-2xl border border-dashed border-white/20 p-8">
-          <p className="titulo text-lg">{q ? `Nenhum torneio com “${q}”.` : "Nenhum torneio publicado ainda."}</p>
-          {q && <p className="mt-2 text-bruma">Tente só o nome da cidade ou uma palavra do nome do torneio.</p>}
+          <p className="titulo text-lg">{q ? `Nenhum evento com “${q}”.` : "Nenhum evento publicado ainda."}</p>
+          {q && <p className="mt-2 text-bruma">Tente só o nome da cidade ou uma palavra do nome do evento.</p>}
         </div>
       )}
       <Paginacao
         pagina={pagina}
         paginas={paginas}
-        href={(p) => `/torneios?${new URLSearchParams({ ...(q && { q }), pagina: String(p) })}`}
+        href={(p) => `/eventos?${new URLSearchParams({ ...(q && { q }), pagina: String(p) })}`}
       />
     </>
   );

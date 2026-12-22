@@ -34,7 +34,7 @@ export default async function ListaFotos({ searchParams }: PageProps<"/admin/fot
       </div>
       {sp.salvo && <p role="status" className="mt-4 rounded-lg bg-violeta/15 p-3 font-semibold text-osso">Foto salva.</p>}
       <form className="mt-6 flex flex-wrap items-end gap-2" action="/admin/fotos">
-        <label className="w-full font-semibold sm:w-auto" htmlFor="torneio">Filtrar por torneio</label>
+        <label className="w-full font-semibold sm:w-auto" htmlFor="torneio">Filtrar por evento</label>
         <select id="torneio" name="torneio" defaultValue={torneio} className="min-h-11 rounded-lg border-2 border-linha bg-grafite px-3">
           <option value="">Todos</option>
           {torneios.map((t) => <option key={t.id} value={t.id}>{t.nome}</option>)}
@@ -51,7 +51,7 @@ export default async function ListaFotos({ searchParams }: PageProps<"/admin/fot
               <div className="flex-1">
                 <p className="font-semibold">{f.alt}</p>
                 <p className="mt-1 text-sm text-cinza">
-                  {f.torneio?.nome ?? "Sem torneio"} · {f.categoria?.nome ?? "Sem categoria"}
+                  {f.torneio?.nome ?? "Sem evento"} · {f.categoria?.nome ?? "Sem categoria"}
                   {f.destaque && " · Destaque"}
                 </p>
                 <p className="mt-1 text-sm font-semibold">

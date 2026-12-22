@@ -31,7 +31,7 @@ export function FormFoto({ f, categorias, torneios, torneioInicial, categoriaIni
       />
       <Campo nome="codigo" rotulo="Código da foto" erro={e.codigo} ajuda="Nome do arquivo original (ex.: IMG_1234). O cliente cita no pedido e você acha no Drive." defaultValue={f?.codigo ?? ""} maxLength={60} />
       <div className="grid gap-5 sm:grid-cols-2">
-        <Campo nome="torneioId" rotulo="Torneio">
+        <Campo nome="torneioId" rotulo="Evento">
           <select id="torneioId" name="torneioId" defaultValue={f?.torneioId ?? torneioInicial ?? ""} className={classeCampo}>
             <option value="">Nenhum (só portfólio)</option>
             {torneios.map((t) => <option key={t.id} value={t.id}>{t.nome}</option>)}

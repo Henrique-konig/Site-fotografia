@@ -11,10 +11,10 @@ export default async function ListaTorneios() {
   return (
     <>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl">Torneios</h1>
-        <Link href="/admin/torneios/novo" className="btn btn-principal">+ Novo torneio</Link>
+        <h1 className="text-2xl">Eventos</h1>
+        <Link href="/admin/torneios/novo" className="btn btn-principal">+ Novo evento</Link>
       </div>
-      {torneios.length === 0 && <p className="mt-8 text-cinza">Nenhum torneio ainda. Comece em “Novo torneio”.</p>}
+      {torneios.length === 0 && <p className="mt-8 text-cinza">Nenhum evento ainda. Comece em “Novo evento”.</p>}
       <ul className="mt-6 space-y-3">
         {torneios.map((t) => (
           <li key={t.id} className="rounded-lg border-2 border-linha bg-grafite p-4">
@@ -34,7 +34,7 @@ export default async function ListaTorneios() {
                 <input type="hidden" name="id" value={t.id} />
                 <button type="submit" className="btn btn-secundario">{t.publicado ? "Despublicar" : "Publicar"}</button>
               </form>
-              <BotaoExcluir acao={excluirTorneio} id={t.id} pergunta={`Excluir “${t.nome}”? As fotos dele continuam no painel, sem torneio.`} />
+              <BotaoExcluir acao={excluirTorneio} id={t.id} pergunta={`Excluir “${t.nome}”? As fotos dele continuam no painel, sem evento.`} />
             </div>
           </li>
         ))}

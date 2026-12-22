@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default async function Privacidade() {
   const site = await getConfiguracao();
-  const pedido = linkWhatsApp(site.whatsapp, "Olá! Quero pedir a remoção de uma foto do site. Link da foto ou do torneio: ");
+  const pedido = linkWhatsApp(site.whatsapp, "Olá! Quero pedir a remoção de uma foto do site. Link da foto ou do evento: ");
 
   const bloco = "rounded-2xl border border-white/10 bg-carvao p-6 md:p-8";
   return (

@@ -12,17 +12,17 @@ export default async function EditarTorneio({ params, searchParams }: PageProps<
   if (!t) notFound();
   return (
     <>
-      <h1 className="text-2xl">Editar torneio</h1>
-      {sp.salvo && <p role="status" className="mt-4 rounded-lg bg-violeta/15 p-3 font-semibold text-osso">Torneio salvo.</p>}
+      <h1 className="text-2xl">Editar evento</h1>
+      {sp.salvo && <p role="status" className="mt-4 rounded-lg bg-violeta/15 p-3 font-semibold text-osso">Evento salvo.</p>}
       {sp.bloqueado && (
         <p role="alert" className="mt-4 rounded-lg bg-destaque/15 p-3 font-semibold text-destaque-escuro">
           Não publicado: a capa mostra menor identificável sem autorização confirmada.
         </p>
       )}
       <div className="my-6 flex flex-wrap gap-2">
-        <Link href={`/admin/fotos/nova?torneio=${t.id}`} className="btn btn-secundario">+ Adicionar foto a este torneio</Link>
+        <Link href={`/admin/fotos/nova?torneio=${t.id}`} className="btn btn-secundario">+ Adicionar foto a este evento</Link>
         <Link href={`/admin/fotos?torneio=${t.id}`} className="btn btn-secundario">Ver as {t._count.fotos} fotos</Link>
-        {t.publicado && <Link href={`/torneios/${t.slug}`} className="btn btn-secundario">Ver no site ↗</Link>}
+        {t.publicado && <Link href={`/eventos/${t.slug}`} className="btn btn-secundario">Ver no site ↗</Link>}
       </div>
       <FormTorneio t={{ ...t, data: dataISO(t.data) }} />
     </>

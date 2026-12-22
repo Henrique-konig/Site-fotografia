@@ -17,20 +17,20 @@ export async function generateStaticParams() {
   return slugs.length ? slugs.map(({ slug }) => ({ slug })) : [{ slug: "sem-torneios" }];
 }
 
-export async function generateMetadata({ params }: PageProps<"/torneios/[slug]">): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps<"/eventos/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const [t, site] = await Promise.all([getTorneio(slug), getConfiguracao()]);
-  if (!t) return { title: "Torneio não encontrado" };
+  if (!t) return { title: "Evento não encontrado" };
   const descricao = `Fotos: ${t.nome} — ${t.cidade}, ${dataExtenso(t.data)}.`;
   return {
     title: t.nome,
     description: descricao,
-    alternates: { canonical: `/torneios/${t.slug}` },
+    alternates: { canonical: `/eventos/${t.slug}` },
     openGraph: { title: t.nome, description: descricao, images: t.capaUrl ? [urlCloudinary(marcar(t.capaUrl, site.nome), 1200)] : undefined },
   };
 }
 
-export default function PaginaTorneio({ params }: PageProps<"/torneios/[slug]">) {
+export default function PaginaTorneio({ params }: PageProps<"/eventos/[slug]">) {
   // params dentro de Suspense: torneios novos (fora do build) renderizam sem bloquear a página.
   return (
     <Suspense fallback={<div className="min-h-svh animate-pulse bg-carvao" aria-hidden="true" />}>
@@ -39,12 +39,12 @@ export default function PaginaTorneio({ params }: PageProps<"/torneios/[slug]">)
   );
 }
 
-async function Conteudo({ params }: { params: PageProps<"/torneios/[slug]">["params"] }) {
+async function Conteudo({ params }: { params: PageProps<"/eventos/[slug]">["params"] }) {
   const { slug } = await params;
   const [t, site] = await Promise.all([getTorneio(slug), getConfiguracao()]);
   if (!t) notFound();
 
-  // Venda por Pix só liga com tudo configurado (chave, preço, WhatsApp) e marcada no torneio.
+  // Venda por Pix só liga com tudo configurado (chave, preço, WhatsApp) e marcada no evento.
   const vendaAtiva = t.vendaPix && !!site.pixChave && site.precoFotoCentavos > 0 && !!site.whatsapp && t.fotos.length > 0;
   const venda = vendaAtiva
     ? { precoCentavos: site.precoFotoCentavos, pix: { chave: site.pixChave, nome: site.pixNome, cidade: site.pixCidade }, whatsapp: site.whatsapp, torneio: t.nome }
@@ -72,8 +72,8 @@ async function Conteudo({ params }: { params: PageProps<"/torneios/[slug]">["par
         )}
         <div className="absolute inset-0 -z-10 bg-gradient-to-t from-noite via-noite/60 to-noite/20" />
         <div className="mx-auto max-w-7xl px-4 pt-24 pb-12 md:px-8 md:pt-44 md:pb-16">
-          <Link href="/torneios" className="flex min-h-11 w-fit items-center text-sm font-bold text-osso/80 hover:text-violeta">
-            ← Todos os torneios
+          <Link href="/eventos" className="flex min-h-11 w-fit items-center text-sm font-bold text-osso/80 hover:text-violeta">
+            ← Todos os eventos
           </Link>
           <time dateTime={dataISO(t.data)} className="mt-3 inline-block rounded-full bg-violeta px-4 py-1.5 text-sm font-bold text-noite">
             {dataExtenso(t.data)}
@@ -116,7 +116,7 @@ async function Conteudo({ params }: { params: PageProps<"/torneios/[slug]">["par
           <Galeria fotos={t.fotos.map((f) => ({ ...f, url: marcar(f.url, site.nome) }))} venda={venda} />
           </>
         ) : (
-          <p className="rounded-2xl border border-dashed border-white/20 p-8 text-bruma">As amostras deste torneio ainda não foram publicadas.</p>
+          <p className="rounded-2xl border border-dashed border-white/20 p-8 text-bruma">As amostras deste evento ainda não foram publicadas.</p>
         )}
         {t.linkVenda && t.fotos.length > 0 && (
           <a href={t.linkVenda} className="btn btn-principal btn-grande mt-12" rel="noopener" target="_blank">

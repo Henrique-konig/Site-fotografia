@@ -43,7 +43,7 @@ export function FormConfig({ c }: { c: C }) {
           <Campo nome="pixNome" rotulo="Nome do recebedor" erro={e.pixNome} ajuda="Como aparece no banco. Máx. 25." defaultValue={c.pixNome} maxLength={25} />
           <Campo nome="pixCidade" rotulo="Cidade da conta" erro={e.pixCidade} ajuda="Máx. 15." defaultValue={c.pixCidade} maxLength={15} />
         </div>
-        <Campo nome="precoFoto" rotulo="Preço por foto (R$)" erro={e.precoFoto} ajuda="Ex.: 20 ou 20,50. Cada torneio escolhe se vende por Pix." inputMode="decimal" defaultValue={c.precoFotoCentavos ? (c.precoFotoCentavos / 100).toFixed(2).replace(".", ",") : ""} />
+        <Campo nome="precoFoto" rotulo="Preço por foto (R$)" erro={e.precoFoto} ajuda="Ex.: 20 ou 20,50. Cada evento escolhe se vende por Pix." inputMode="decimal" defaultValue={c.precoFotoCentavos ? (c.precoFotoCentavos / 100).toFixed(2).replace(".", ",") : ""} />
       </fieldset>
       <button type="submit" disabled={pendente} className="btn btn-principal w-full sm:w-auto disabled:opacity-60">{pendente ? "Salvando…" : "Salvar dados"}</button>
     </form>
