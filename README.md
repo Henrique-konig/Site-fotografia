@@ -140,6 +140,10 @@ As **categorias** viram os serviços da página inicial, os filtros do portfóli
 5. Clique em **Deploy** (ou **Redeploy**). O build lê o banco: sem as tabelas criadas, o deploy falha.
 6. Domínio: **Settings → Domains** → adicione o domínio e siga as instruções de DNS. Depois atualize `NEXT_PUBLIC_SITE_URL` e faça **Redeploy**.
 
+### Excluir fotos
+
+Em `/admin/fotos`, use **Excluir** numa foto ou marque várias e toque em **Excluir selecionadas**. O arquivo também é apagado do Cloudinary, sem volta (exceto se ainda for capa de evento, foto principal ou de outro site).
+
 ### Quando houver migration nova
 
 As migrations **não** rodam no build de propósito: um deploy de teste (preview) não deve mexer no banco de produção. Quando um PR trouxer arquivo novo em `prisma/migrations/`, rode `npm run db:deploy` contra o banco de produção **antes** de publicar.
