@@ -39,7 +39,7 @@ export function UploadLote({ categorias, torneios, torneioInicial, categoriaInic
     setResultado(null);
     setRodando(true);
     setItens(arquivos.map((f) => ({ nome: f.name, estado: "fila" })));
-    const ass = await assinarUpload();
+    const ass = await assinarUpload(!!fd.get("lote_torneio"));
     if (!ass.ok) {
       setRodando(false);
       return setResultado({ ok: false, texto: ass.erro });
@@ -108,7 +108,7 @@ export function UploadLote({ categorias, torneios, torneioInicial, categoriaInic
           className="mt-2 block min-h-11 w-full text-sm file:mr-3 file:min-h-11 file:rounded-full file:border-0 file:bg-violeta file:px-5 file:font-bold file:text-noite"
         />
         <p className="mt-2 text-sm text-cinza">
-          {arquivos.length ? `${arquivos.length} foto(s) escolhida(s).` : "Cada foto é reduzida (máx. 2400 px) e o GPS é removido antes de subir."}
+          {arquivos.length ? `${arquivos.length} foto(s) escolhida(s).` : "Cada foto é reduzida (máx. 2400 px) e o GPS é removido antes de subir. Com evento escolhido, a marca d'água é gravada na foto."}
         </p>
       </div>
 
@@ -116,7 +116,7 @@ export function UploadLote({ categorias, torneios, torneioInicial, categoriaInic
       <div className="grid gap-5 sm:grid-cols-2">
         <Campo nome="lote_torneio" rotulo="Evento">
           <select id="lote_torneio" name="lote_torneio" defaultValue={torneioInicial ?? ""} className={classeCampo}>
-            <option value="">Nenhum (só portfólio)</option>
+            <option value="">Nenhum (vai para o portfólio)</option>
             {torneios.map((t) => <option key={t.id} value={t.id}>{t.nome}</option>)}
           </select>
         </Campo>

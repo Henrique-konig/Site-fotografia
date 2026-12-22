@@ -19,6 +19,12 @@ export function FormFoto({ f, categorias, torneios, torneioInicial, categoriaIni
     <form onSubmit={onSubmit} className="space-y-5" noValidate>
       {f && <input type="hidden" name="id" value={f.id} />}
       <Aviso estado={estado} />
+      <Campo nome="torneioId" rotulo="Evento" ajuda="Escolha antes de enviar o arquivo: foto de evento já sobe com a marca d'água gravada. Sem evento, vai para o portfólio, sem marca.">
+        <select id="torneioId" name="torneioId" defaultValue={f?.torneioId ?? torneioInicial ?? ""} className={classeCampo}>
+          <option value="">Nenhum (vai para o portfólio)</option>
+          {torneios.map((t) => <option key={t.id} value={t.id}>{t.nome}</option>)}
+        </select>
+      </Campo>
       <CampoImagem prefixo="url" rotulo="Foto *" erro={e.url ?? e.largura} url={f?.url} largura={f?.largura} altura={f?.altura} obrigatorio />
       <Campo
         nome="alt"
@@ -30,20 +36,12 @@ export function FormFoto({ f, categorias, torneios, torneioInicial, categoriaIni
         required
       />
       <Campo nome="codigo" rotulo="Código da foto" erro={e.codigo} ajuda="Nome do arquivo original (ex.: IMG_1234). O cliente cita no pedido e você acha no Drive." defaultValue={f?.codigo ?? ""} maxLength={60} />
-      <div className="grid gap-5 sm:grid-cols-2">
-        <Campo nome="torneioId" rotulo="Evento">
-          <select id="torneioId" name="torneioId" defaultValue={f?.torneioId ?? torneioInicial ?? ""} className={classeCampo}>
-            <option value="">Nenhum (só portfólio)</option>
-            {torneios.map((t) => <option key={t.id} value={t.id}>{t.nome}</option>)}
-          </select>
-        </Campo>
-        <Campo nome="categoriaId" rotulo="Categoria">
+      <Campo nome="categoriaId" rotulo="Categoria">
           <select id="categoriaId" name="categoriaId" defaultValue={f?.categoriaId ?? categoriaInicial ?? ""} className={classeCampo}>
             <option value="">Sem categoria</option>
             {categorias.map((c) => <option key={c.id} value={c.id}>{c.nome}</option>)}
           </select>
         </Campo>
-      </div>
       <fieldset className="rounded-lg border-2 border-linha p-4" aria-describedby={e.menorIdentificavel ? "erro-menor" : undefined}>
         <legend className="px-1 font-semibold">Aparece criança ou adolescente identificável? *</legend>
         <div className="flex gap-6">
@@ -55,7 +53,7 @@ export function FormFoto({ f, categorias, torneios, torneioInicial, categoriaIni
       </fieldset>
       <div className="flex flex-wrap gap-x-8">
         <Caixa nome="publicada" rotulo="Publicada (aparece no site)" defaultChecked={f?.publicada ?? true} />
-        <Caixa nome="destaque" rotulo="Destaque na página inicial" defaultChecked={f?.destaque} />
+        <Caixa nome="destaque" rotulo="Destaque na página inicial (só fotos sem evento)" defaultChecked={f?.destaque} />
       </div>
       <Campo nome="ordem" rotulo="Ordem" ajuda="Menor aparece primeiro." type="number" min={0} inputMode="numeric" defaultValue={f?.ordem ?? 0} className={`${classeCampo} max-w-32`} />
       <div className="flex flex-wrap gap-3">

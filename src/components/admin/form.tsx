@@ -68,10 +68,10 @@ export function CampoImagem({
   const [falhou, setFalhou] = useState(false);
   const [envio, setEnvio] = useState<{ estado: "parado" | "enviando"; erro?: string }>({ estado: "parado" });
 
-  async function enviar(arquivo: File) {
+  async function enviar(arquivo: File, form: HTMLFormElement | null) {
     setEnvio({ estado: "enviando" });
     try {
-      const ass = await assinarUpload();
+      const ass = await assinarUpload(prefixo === "url" && !!form && !!new FormData(form).get("torneioId"));
       if (!ass.ok) return setEnvio({ estado: "parado", erro: ass.erro });
       const r = await enviarArquivo(arquivo, ass);
       setValor(r.url);
@@ -94,7 +94,7 @@ export function CampoImagem({
           disabled={envio.estado === "enviando"}
           onChange={(e) => {
             const f = e.target.files?.[0];
-            if (f) void enviar(f);
+            if (f) void enviar(f, e.target.form);
             e.target.value = "";
           }}
           className="mt-2 block min-h-11 w-full text-sm file:mr-3 file:min-h-11 file:rounded-full file:border-0 file:bg-violeta file:px-5 file:font-bold file:text-noite"

@@ -4,7 +4,7 @@ import "server-only";
 export function publicId(url: string, cloud: string): string | null {
   const base = `https://res.cloudinary.com/${cloud}/image/upload/`;
   if (!url.startsWith(base)) return null;
-  const m = /^(?:v\d+\/)?([^?#]+)\.\w+$/.exec(url.slice(base.length));
+  const m = /^(?:v\d+\/)?([^?#]+)\.\w+$/.exec(url.slice(base.length).split("#")[0]);
   try {
     return m && decodeURIComponent(m[1]);
   } catch {

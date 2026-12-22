@@ -1,4 +1,5 @@
 import type { AssinaturaUpload } from "@/app/admin/upload";
+import { GRAVADA } from "@/lib/marca-dagua";
 
 export type Enviada = { url: string; largura: number; altura: number };
 
@@ -27,9 +28,10 @@ export async function enviarArquivo(arquivo: File, ass: Extract<AssinaturaUpload
   fd.set("timestamp", String(ass.timestamp));
   fd.set("folder", ass.folder);
   fd.set("allowed_formats", ass.allowedFormats);
+  if (ass.transformation) fd.set("transformation", ass.transformation);
   fd.set("signature", ass.assinatura);
   const r = await fetch(`https://api.cloudinary.com/v1_1/${ass.cloud}/image/upload`, { method: "POST", body: fd });
   const j = await r.json().catch(() => ({}));
   if (!r.ok || !j.secure_url) throw new Error(j?.error?.message ?? "falha no envio");
-  return { url: j.secure_url, largura: j.width, altura: j.height };
+  return { url: j.secure_url + (ass.transformation ? GRAVADA : ""), largura: j.width, altura: j.height };
 }
