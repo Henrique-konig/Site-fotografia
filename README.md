@@ -140,6 +140,10 @@ As **categorias** viram os serviços da página inicial, os filtros do portfóli
 5. Clique em **Deploy** (ou **Redeploy**). O build lê o banco: sem as tabelas criadas, o deploy falha.
 6. Domínio: **Settings → Domains** → adicione o domínio e siga as instruções de DNS. Depois atualize `NEXT_PUBLIC_SITE_URL` e faça **Redeploy**.
 
+### Marca d'água nas fotos de evento
+
+Foto enviada por arquivo **com evento escolhido** já é gravada com a marca (logo + riscos, `public/marca.png`): não existe versão limpa no Cloudinary, então guarde o original no Drive. Foto sem evento vai para o portfólio, sem marca. Foto de evento não aparece no portfólio. Desligar: `NEXT_PUBLIC_MARCA_DAGUA=off` + Redeploy.
+
 ### Excluir fotos
 
 Em `/admin/fotos`, use **Excluir** numa foto ou marque várias e toque em **Excluir selecionadas**. O arquivo também é apagado do Cloudinary, sem volta (exceto se ainda for capa de evento, foto principal ou de outro site).

@@ -133,7 +133,7 @@ export async function getDestaques(qtd = 6) {
   cacheLife("max");
   cacheTag(TAGS.fotos);
   return db.foto.findMany({
-    where: { ...FOTO_VISIVEL, destaque: true },
+    where: { ...FOTO_VISIVEL, torneioId: null, destaque: true },
     orderBy: [{ ordem: "asc" }, { criadoEm: "desc" }],
     take: qtd,
     select: CAMPOS_FOTO,
@@ -146,6 +146,7 @@ export async function listarFotos(categoriaSlug: string, pagina: number) {
   cacheTag(TAGS.fotos, TAGS.categorias);
   const where: Prisma.FotoWhereInput = {
     ...FOTO_VISIVEL,
+    torneioId: null, // foto de evento é para venda: só aparece (marcada) na página do evento
     ...(categoriaSlug && { categoria: { slug: categoriaSlug } }),
   };
   const [total, fotos] = await Promise.all([
