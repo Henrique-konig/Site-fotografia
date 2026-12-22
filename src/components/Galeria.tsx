@@ -6,6 +6,8 @@ import { CompraPix, type Venda } from "@/components/CompraPix";
 import type { FotoPublica } from "@/lib/conteudo";
 import { formatarReais } from "@/lib/pix";
 
+const LOTE = 60; // quantas fotos entram na grade por vez
+
 const rotuloFoto = (f: FotoPublica, i: number) => f.codigo || `foto nº ${i + 1}`;
 
 // Grade em colunas (usa largura/altura reais: sem salto de layout) + lightbox em <dialog>.
@@ -13,6 +15,7 @@ const rotuloFoto = (f: FotoPublica, i: number) => f.codigo || `foto nº ${i + 1}
 export function Galeria({ fotos, venda }: { fotos: FotoPublica[]; venda?: Venda }) {
   const [aberta, setAberta] = useState<number | null>(null);
   const [sel, setSel] = useState<Set<string>>(new Set());
+  const [visiveis, setVisiveis] = useState(LOTE);
   const [pedido, setPedido] = useState<string | null>(null);
   const dialogo = useRef<HTMLDialogElement>(null);
   const inicioToque = useRef<number | null>(null);
@@ -46,7 +49,7 @@ export function Galeria({ fotos, venda }: { fotos: FotoPublica[]; venda?: Venda 
   return (
     <>
       <ul onContextMenu={semMenu} className="sem-salvar columns-2 gap-3 md:columns-3 md:gap-4">
-        {fotos.map((f, i) => {
+        {fotos.slice(0, visiveis).map((f, i) => {
           const marcada = sel.has(f.id);
           return (
             <li key={f.id} className="relative mb-3 break-inside-avoid md:mb-4">
@@ -84,6 +87,12 @@ export function Galeria({ fotos, venda }: { fotos: FotoPublica[]; venda?: Venda 
           );
         })}
       </ul>
+      {visiveis < fotos.length && (
+        <div className="mt-8 text-center">
+          <p className="mb-3 text-sm text-bruma">Mostrando {visiveis} de {fotos.length} fotos</p>
+          <button type="button" onClick={() => setVisiveis((v) => v + LOTE)} className="btn btn-secundario btn-grande">Mostrar mais fotos</button>
+        </div>
+      )}
 
       {venda && escolhidas.length > 0 && (
         <div className="fixed inset-x-0 bottom-0 z-40 p-3 pr-20 md:pr-24">

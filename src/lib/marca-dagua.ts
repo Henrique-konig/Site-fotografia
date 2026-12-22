@@ -31,9 +31,10 @@ export function urlCloudinary(src: string, largura: number, qualidade?: number):
   let transformacao = `f_auto,q_${qualidade ?? "auto"},c_limit,w_${w}`;
   if (marcada) {
     // Azulejo com logo + riscos diagonais (public/marca.png), repetido pela foto inteira.
+    // Trocou o marca.png? Aumente o ?v= (o Cloudinary guarda a versão antiga, e até erro 404).
     // O Cloudinary busca o arquivo pela internet; em localhost isso não funciona, então vai o nome em texto.
     transformacao += SITE_URL.startsWith("https://")
-      ? `/l_fetch:${base64Url(`${SITE_URL}/marca.png`)},w_${Math.max(120, Math.round(w / 2.5))}/fl_layer_apply,fl_tiled,o_70`
+      ? `/l_fetch:${base64Url(`${SITE_URL}/marca.png?v=2`)},w_${Math.max(120, Math.round(w / 2.5))}/fl_layer_apply,fl_tiled,o_70`
       : `/l_text:Arial_${Math.max(14, Math.round(w / 22))}_bold:${textoSeguro(decodeURIComponent(src.slice(i + HASH.length)))},co_rgb:ffffff/a_-30/fl_layer_apply,fl_tiled,o_50`;
   }
   return url.replace(MARCADOR, `${MARCADOR}${transformacao}/`);

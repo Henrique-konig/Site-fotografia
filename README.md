@@ -183,7 +183,7 @@ Importante: o site **não confirma pagamento** e **não entrega arquivo**. Quem 
 1. Em **Dados do site → Venda de fotos por Pix**: tipo e chave Pix (prefira chave aleatória, assim seu CPF não aparece no site), nome do recebedor (como no banco, máx. 25), cidade (máx. 15) e preço por foto. O WhatsApp também precisa estar preenchido.
 2. Em cada torneio, marque **"Vender fotos por Pix neste torneio"**.
 3. Em cada foto, o **Código** é o nome do arquivo original (ex.: `IMG_1234`). No envio em lote ele vem do nome do arquivo sozinho. É por esse código que você acha a foto no Drive.
-4. Suba **todas** as fotos do torneio como amostra (a página mostra até 120).
+4. Suba **todas** as fotos do torneio como amostra (a página mostra 60 por vez, com o botão "Mostrar mais fotos"; limite de 1000).
 
 ### Atualizando um site que já está no ar (ordem importa)
 

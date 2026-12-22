@@ -113,7 +113,7 @@ export async function getTorneio(slug: string) {
     where: { slug, publicado: true },
     select: {
       ...CAMPOS_TORNEIO,
-      fotos: { where: FOTO_VISIVEL, orderBy: [{ ordem: "asc" }, { criadoEm: "asc" }], take: 120, select: CAMPOS_FOTO },
+      fotos: { where: FOTO_VISIVEL, orderBy: [{ ordem: "asc" }, { criadoEm: "asc" }], take: 1000, select: CAMPOS_FOTO },
     },
   });
   if (!t) return null;
