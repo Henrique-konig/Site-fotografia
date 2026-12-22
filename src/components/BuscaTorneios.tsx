@@ -12,12 +12,12 @@ export function BuscaTorneios({ valor }: { valor: string }) {
 
   const buscar = (texto: string) => {
     const q = texto.trim();
-    iniciar(() => router.replace(q ? `/torneios?q=${encodeURIComponent(q)}` : "/torneios", { scroll: false }));
+    iniciar(() => router.replace(q ? `/eventos?q=${encodeURIComponent(q)}` : "/eventos", { scroll: false }));
   };
 
   return (
     <form
-      action="/torneios"
+      action="/eventos"
       role="search"
       onSubmit={(e) => {
         e.preventDefault();
@@ -26,7 +26,7 @@ export function BuscaTorneios({ valor }: { valor: string }) {
       }}
     >
       <label htmlFor="busca" className="mb-3 block font-semibold">
-        Buscar por nome do torneio ou cidade
+        Buscar por nome do evento ou cidade
       </label>
       <input
         id="busca"

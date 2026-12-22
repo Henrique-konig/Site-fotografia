@@ -27,7 +27,7 @@ export async function salvarTorneio(_: EstadoForm, fd: FormData): Promise<Estado
   if (!r.success) return errosDoZod(r.error);
   const torneioId = id(fd.get("id"));
   const conflito = await db.torneio.findFirst({ where: { slug: r.data.slug, NOT: torneioId ? { id: torneioId } : undefined } });
-  if (conflito) return { erros: { slug: "Já existe um torneio com esse endereço. Mude o nome ou o endereço." }, mensagem: "Corrija os campos marcados." };
+  if (conflito) return { erros: { slug: "Já existe um evento com esse endereço. Mude o nome ou o endereço." }, mensagem: "Corrija os campos marcados." };
   const valores = { ...r.data, data: new Date(`${r.data.data}T00:00:00Z`) };
   const t = torneioId
     ? await db.torneio.update({ where: { id: torneioId }, data: valores })

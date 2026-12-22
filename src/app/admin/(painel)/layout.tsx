@@ -8,7 +8,7 @@ import { exigirAdmin } from "@/lib/sessao";
 export const metadata: Metadata = { title: "Painel", robots: { index: false, follow: false } };
 
 const menu = [
-  { href: "/admin/torneios", rotulo: "Torneios" },
+  { href: "/admin/torneios", rotulo: "Eventos" },
   { href: "/admin/fotos", rotulo: "Fotos" },
   { href: "/admin/categorias", rotulo: "Categorias" },
   { href: "/admin/configuracao", rotulo: "Dados do site" },

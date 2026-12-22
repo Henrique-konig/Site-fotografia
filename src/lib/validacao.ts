@@ -25,11 +25,11 @@ export const slugify = (s: string) =>
 
 export const esquemaTorneio = z
   .object({
-    nome: texto(3, 120, "Escreva o nome do torneio."),
+    nome: texto(3, 120, "Escreva o nome do evento."),
     slug: z.string().trim().max(80).transform(slugify),
     cidade: texto(2, 80, "Escreva a cidade."),
     local: opcional(120),
-    data: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Escolha a data do torneio."),
+    data: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Escolha a data do evento."),
     capaUrl: z.union([z.literal(""), urlImagem]).transform((v) => v || null),
     capaLargura: z.union([z.literal(""), dimensao]).transform((v) => (v === "" ? null : v)),
     capaAltura: z.union([z.literal(""), dimensao]).transform((v) => (v === "" ? null : v)),

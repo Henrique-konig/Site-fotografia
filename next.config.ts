@@ -8,6 +8,13 @@ const nextConfig: NextConfig = {
     loader: "custom",
     loaderFile: "./src/lib/cloudinary-loader.ts",
   },
+  async redirects() {
+    // Endereços antigos (/torneios/…) levam aos novos (/eventos/…).
+    return [
+      { source: "/torneios", destination: "/eventos", permanent: true },
+      { source: "/torneios/:slug", destination: "/eventos/:slug", permanent: true },
+    ];
+  },
   turbopack: {
     rules: {
       "*.css": {

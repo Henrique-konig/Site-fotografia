@@ -8,7 +8,7 @@ export function CardTorneio({ t, preload = false, nivel = 3 }: { t: TorneioPubli
   const Titulo = nivel === 2 ? "h2" : "h3";
   return (
     <Link
-      href={`/torneios/${t.slug}`}
+      href={`/eventos/${t.slug}`}
       className="group holofote block overflow-hidden rounded-2xl border border-white/10 bg-carvao transition duration-300 hover:-translate-y-1 hover:border-violeta/60"
     >
       <div className="relative aspect-[4/3] overflow-hidden bg-grafite">

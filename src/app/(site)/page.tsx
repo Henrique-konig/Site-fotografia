@@ -129,7 +129,7 @@ export default async function Inicio() {
             <p className="rotulo text-violeta">Eventos</p>
             <h2 id="ultimos" className="mt-3 text-2xl">Participou de um evento? Ache suas fotos</h2>
           </div>
-          <Link href="/torneios" className="flex min-h-11 shrink-0 items-center font-bold text-violeta hover:underline">
+          <Link href="/eventos" className="flex min-h-11 shrink-0 items-center font-bold text-violeta hover:underline">
             Ver todos →
           </Link>
         </div>
