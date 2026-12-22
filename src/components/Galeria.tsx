@@ -40,9 +40,12 @@ export function Galeria({ fotos, venda }: { fotos: FotoPublica[]; venda?: Venda 
   const atual = aberta === null ? null : fotos[aberta];
   const escolhidas = fotos.flatMap((f, i) => (sel.has(f.id) ? [{ id: f.id, rotulo: rotuloFoto(f, i) }] : []));
 
+  // Desanima salvar/arrastar; não é proteção de verdade (print sempre existe). Quem protege é a marca d'água.
+  const semMenu = (e: React.MouseEvent) => e.preventDefault();
+
   return (
     <>
-      <ul className="columns-2 gap-3 md:columns-3 md:gap-4">
+      <ul onContextMenu={semMenu} className="sem-salvar columns-2 gap-3 md:columns-3 md:gap-4">
         {fotos.map((f, i) => {
           const marcada = sel.has(f.id);
           return (
@@ -58,6 +61,7 @@ export function Galeria({ fotos, venda }: { fotos: FotoPublica[]; venda?: Venda 
                   alt={f.alt}
                   width={f.largura}
                   height={f.altura}
+                  draggable={false}
                   sizes="(min-width: 1152px) 370px, (min-width: 768px) 33vw, 50vw"
                   className="h-auto w-full bg-grafite transition-transform duration-500 group-hover:scale-[1.04]"
                 />
@@ -131,7 +135,7 @@ export function Galeria({ fotos, venda }: { fotos: FotoPublica[]; venda?: Venda 
                 ✕
               </button>
             </div>
-            <div className="relative flex-1 touch-pan-y select-none">
+            <div onContextMenu={semMenu} className="sem-salvar relative flex-1 touch-pan-y">
               <Image key={atual.id} src={atual.url} alt={atual.alt} fill sizes="100vw" draggable={false} className="object-contain" />
             </div>
             <div className="flex items-center justify-between gap-2 p-2">

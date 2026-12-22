@@ -190,3 +190,6 @@
   .pre-revelar { opacity: 1 !important; transform: none !important; }
   .progresso { display: none !important; }
 }
+
+/* Fotos da galeria: sem "salvar imagem" ao segurar (iPhone) nem seleção */
+.sem-salvar { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
