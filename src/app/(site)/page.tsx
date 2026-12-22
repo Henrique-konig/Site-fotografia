@@ -36,7 +36,7 @@ export default async function Inicio() {
           <>
             <div className="absolute inset-0 -z-10 bg-gradient-to-br from-ameixa via-noite to-noite" />
             <div className="absolute -top-40 -right-40 -z-10 size-[620px] animate-deriva rounded-full bg-violeta/25 blur-3xl" aria-hidden="true" />
-            <div className="absolute -bottom-52 -left-32 -z-10 size-[520px] animate-deriva-2 rounded-full bg-[#ff4fc3]/15 blur-3xl" aria-hidden="true" />
+            <div className="absolute -bottom-52 -left-32 -z-10 size-[520px] animate-deriva-2 rounded-full bg-white/10 blur-3xl" aria-hidden="true" />
             <Visor className="absolute inset-0 -z-10 size-full text-white/[0.09]" />
           </>
         )}

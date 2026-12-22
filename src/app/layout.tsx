@@ -17,7 +17,7 @@ const instrument = Instrument_Serif({
   variable: "--font-instrument",
 });
 
-export const viewport: Viewport = { themeColor: "#09060f" };
+export const viewport: Viewport = { themeColor: "#050505" };
 
 export async function generateMetadata(): Promise<Metadata> {
   const site = await getConfiguracao();
@@ -32,7 +32,7 @@ export async function generateMetadata(): Promise<Metadata> {
       locale: "pt_BR",
       siteName: site.nome,
       description: descricao,
-      images: site.heroUrl ? [{ url: site.heroUrl, width: site.heroLargura ?? undefined, height: site.heroAltura ?? undefined, alt: site.heroAlt }] : undefined,
+      images: site.heroUrl ? [{ url: site.heroUrl, width: site.heroLargura ?? undefined, height: site.heroAltura ?? undefined, alt: site.heroAlt }] : [{ url: "/logo-512.png", width: 512, height: 512, alt: site.nome }],
     },
   };
 }

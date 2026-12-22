@@ -15,8 +15,9 @@ export default async function SiteLayout({ children }: LayoutProps<"/">) {
     name: site.nome,
     description: "Fotografia profissional: ensaios, eventos, retratos e coberturas esportivas.",
     url: SITE_URL,
+    logo: `${SITE_URL}/logo-512.png`,
     areaServed: site.cidade,
-    ...(site.heroUrl && { image: site.heroUrl }),
+    image: site.heroUrl || `${SITE_URL}/logo-512.png`,
     ...(site.whatsapp && { telephone: `+${site.whatsapp}` }),
     ...(site.instagram && { sameAs: [`https://instagram.com/${site.instagram}`] }),
   };

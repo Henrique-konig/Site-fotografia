@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 
 const links = [
@@ -17,7 +18,7 @@ export function Cabecalho({ nome }: { nome: string }) {
       </a>
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-6 px-4 py-2 md:px-8">
         <Link href="/" className="titulo flex min-h-11 items-center gap-2.5 text-lg">
-          <span className="size-2.5 rounded-full bg-violeta" aria-hidden="true" />
+          <Image src="/logo.webp" alt="" width={44} height={44} unoptimized priority className="size-11 rounded-full" />
           {nome}
         </Link>
         <Link href="/orcamento" className="btn btn-principal md:order-last">
