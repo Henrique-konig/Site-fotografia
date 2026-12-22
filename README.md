@@ -99,7 +99,7 @@ Variáveis do `.env` (o `.env` nunca vai para o Git; o modelo está em `.env.exa
 ## 5. Administrador
 
 - Só existe **um** administrador. Não há cadastro pelo site.
-- Criar ou trocar a senha: `npm run admin:criar -- email@exemplo.com` (rode com o `.env` apontando para o banco certo). Trocar a senha derruba as sessões abertas.
+- Criar um administrador ou trocar a senha dele: `npm run admin:criar -- email@exemplo.com` (rode com o `.env` apontando para o banco certo). Pode haver mais de um: rode de novo com outro e-mail para cada pessoa. Trocar a senha derruba as sessões abertas dessa pessoa. Não existe cadastro pelo site: só quem roda o script cria contas.
 - Senha com no mínimo 10 caracteres, guardada com hash (scrypt).
 - Depois de 5 senhas erradas, o mesmo endereço de IP fica bloqueado por 15 minutos.
 - Entre em `/admin`.
@@ -160,7 +160,7 @@ O login só funciona no endereço definido em `NEXT_PUBLIC_SITE_URL` (proteção
 | `npm run db:migrate` | Cria migration nova a partir do `schema.prisma` (só em desenvolvimento) |
 | `npm run db:deploy` | Aplica migrations pendentes |
 | `npm run db:seed` | Dados fictícios |
-| `npm run admin:criar -- email` | Cria o admin ou troca a senha |
+| `npm run admin:criar -- email` | Cria um admin ou troca a senha dele |
 
 ## 8. Estrutura
 

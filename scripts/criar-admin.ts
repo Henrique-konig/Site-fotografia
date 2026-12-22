@@ -1,4 +1,4 @@
-// Cria o administrador único ou troca a senha dele.
+// Cria um administrador ou troca a senha dele. Pode haver mais de um (cada pessoa com o seu e-mail).
 // Uso: npm run admin:criar -- email@exemplo.com
 // A senha é pedida no terminal (ou lida de ADMIN_SENHA, útil em automação).
 import { createInterface } from "node:readline/promises";
@@ -20,9 +20,6 @@ async function main() {
 
   const ctx = await auth.$context;
   const hash = await ctx.password.hash(senha);
-  const outro = await db.admin.findFirst({ where: { NOT: { email } } });
-  if (outro) throw new Error(`Já existe um administrador (${outro.email}). O painel tem um único admin.`);
-
   const existente = await db.admin.findUnique({ where: { email } });
   if (existente) {
     await db.account.updateMany({ where: { userId: existente.id, providerId: "credential" }, data: { password: hash } });
