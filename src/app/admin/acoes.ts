@@ -6,6 +6,7 @@ import { updateTag } from "next/cache";
 import { auth } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { TAGS } from "@/lib/conteudo";
+import { apagarDoCloudinary } from "@/lib/cloudinary-apagar";
 import { exigirAdmin } from "@/lib/sessao";
 import {
   esquemaCategoria, esquemaConfig, esquemaFoto, esquemaTorneio, errosDoZod, slugify, type EstadoForm,
@@ -119,12 +120,27 @@ export async function alternarFoto(fd: FormData) {
   updateTag(TAGS.fotos);
 }
 
-export async function excluirFoto(fd: FormData) {
+// Exclui uma ou várias fotos (checkboxes "id") do site e apaga os arquivos no Cloudinary.
+export async function excluirFotos(filtro: { torneio: string; pagina: number }, fd: FormData) {
   await exigirAdmin();
-  const fotoId = id(fd.get("id"));
-  if (!fotoId) return;
-  await db.foto.delete({ where: { id: fotoId } }).catch(() => null);
+  const ids = fd.getAll("id").map(id).filter((v) => v !== null).slice(0, 100);
+  const fotos = await db.foto.findMany({ where: { id: { in: ids } }, select: { id: true, url: true } });
+  await db.foto.deleteMany({ where: { id: { in: fotos.map((f) => f.id) } } });
   updateTag(TAGS.fotos);
+
+  // Arquivo ainda usado em outra foto, capa de evento ou página inicial fica no Cloudinary.
+  const urls = [...new Set(fotos.map((f) => f.url))];
+  const [outras, capas, config] = await Promise.all([
+    db.foto.findMany({ where: { url: { in: urls } }, select: { url: true } }),
+    db.torneio.findMany({ where: { capaUrl: { in: urls } }, select: { capaUrl: true } }),
+    db.configuracao.findFirst({ where: { heroUrl: { in: urls } }, select: { heroUrl: true } }),
+  ]);
+  const emUso = new Set([...outras.map((o) => o.url), ...capas.map((c) => c.capaUrl), config?.heroUrl]);
+  const ok = await apagarDoCloudinary(urls.filter((u) => !emUso.has(u)));
+
+  redirect(`/admin/fotos?${new URLSearchParams({
+    ...(filtro.torneio && { torneio: String(filtro.torneio) }), pagina: String(filtro.pagina), excluidas: String(fotos.length), ...(!ok && { sobrou: "1" }),
+  })}`);
 }
 
 // ---------- Categorias ----------
