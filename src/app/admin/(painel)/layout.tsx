@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
 import { sair } from "../acoes";
@@ -18,7 +19,10 @@ export default function PainelLayout({ children }: LayoutProps<"/admin">) {
     <>
       <header className="border-b border-linha bg-grafite">
         <div className="mx-auto flex max-w-4xl flex-wrap items-center gap-x-4 px-4 py-2">
-          <Link href="/admin" className="titulo flex min-h-11 items-center">Painel</Link>
+          <Link href="/admin" className="titulo flex min-h-11 items-center gap-2">
+            <Image src="/logo.webp" alt="" width={32} height={32} unoptimized className="size-8 rounded-full" />
+            Painel
+          </Link>
           <nav aria-label="Painel" className="order-last -mx-2 w-full overflow-x-auto sm:order-none sm:mx-0 sm:w-auto">
             <ul className="flex gap-1">
               {menu.map((m) => (

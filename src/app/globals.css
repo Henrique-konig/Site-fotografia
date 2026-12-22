@@ -10,13 +10,13 @@
   --color-destaque-escuro: #9a3412;
 
   /* Site público (escuro) */
-  --color-noite: #09060f;
-  --color-carvao: #130d1e;
-  --color-grafite: #1f1631;
-  --color-osso: #f5f2fb;
-  --color-bruma: #aea6c0;
-  --color-violeta: #b18cff;
-  --color-ameixa: #3b1d6e;
+  --color-noite: #050505;
+  --color-carvao: #0e0e10;
+  --color-grafite: #1a1a1d;
+  --color-osso: #f5f5f6;
+  --color-bruma: #a3a3aa;
+  --color-violeta: #d7d9de;
+  --color-ameixa: #2b2b30;
   --color-erro: #ff8fa8;
 
   --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
@@ -44,23 +44,23 @@
 :root {
   --foco: var(--color-violeta);
   --btn-bg: var(--color-violeta);
-  --btn-bg-hover: #c7a9ff;
+  --btn-bg-hover: #ffffff;
   --btn-fg: var(--color-noite);
   --btn-sec: var(--color-osso);
   --btn-sec-fg: var(--color-noite);
 }
-/* Painel: mesmo tema escuro roxo do site (os tokens claros são invertidos neste escopo) */
+/* Painel: mesmo tema escuro prata do site (os tokens claros são invertidos neste escopo) */
 .admin {
   color-scheme: dark;
-  --color-papel: #09060f;
-  --color-tinta: #f5f2fb;
-  --color-cinza: #aea6c0;
-  --color-linha: #33264a;
+  --color-papel: #050505;
+  --color-tinta: #f5f5f6;
+  --color-cinza: #a3a3aa;
+  --color-linha: #2e2e33;
   --color-destaque: #ff8fa8; /* no painel, "destaque" é a cor de erro/ação perigosa */
   --color-destaque-escuro: #ff6b8e;
   --foco: var(--color-violeta);
   --btn-bg: var(--color-violeta);
-  --btn-bg-hover: #c7a9ff;
+  --btn-bg-hover: #ffffff;
   --btn-fg: var(--color-noite);
   --btn-sec: var(--color-osso);
   --btn-sec-fg: var(--color-noite);
@@ -128,7 +128,7 @@
 /* Texto em degradê (cor sólida de reserva) */
 .degrade {
   color: var(--color-violeta);
-  background-image: linear-gradient(95deg, #c9b0ff 0%, #a07bff 45%, #ff9bdc 100%);
+  background-image: linear-gradient(95deg, #ffffff 0%, #c4c7ce 50%, #8d9199 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -146,7 +146,7 @@
   .holofote::before {
     content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; pointer-events: none; opacity: 0;
     transition: opacity 300ms;
-    background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgb(177 140 255 / 0.22), transparent 65%);
+    background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgb(215 217 222 / 0.16), transparent 65%);
   }
   .holofote:hover::before { opacity: 1; }
 }
@@ -160,7 +160,7 @@
 @supports (animation-timeline: scroll()) {
   .progresso {
     display: block; position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 60; transform-origin: 0 50%;
-    background: linear-gradient(90deg, #b18cff, #ff9bdc);
+    background: linear-gradient(90deg, #8d9199, #ffffff);
     animation: progresso linear both; animation-timeline: scroll(root);
   }
   @keyframes progresso { from { transform: scaleX(0); } to { transform: scaleX(1); } }

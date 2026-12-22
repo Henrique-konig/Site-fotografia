@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 
 export function Rodape({ nome, instagram }: { nome: string; instagram: string }) {
@@ -12,7 +13,10 @@ export function Rodape({ nome, instagram }: { nome: string; instagram: string })
           </text>
         </svg>
         <div className="mt-8 flex flex-wrap items-center justify-between gap-4 text-sm">
-          <p className="text-bruma">© {nome}</p>
+          <p className="flex items-center gap-3 text-bruma">
+            <Image src="/logo.webp" alt="" width={40} height={40} unoptimized className="size-10 rounded-full" />
+            © {nome}
+          </p>
           <ul className="-mx-3 flex flex-wrap">
             <li>
               {instagram ? (
