@@ -9,8 +9,15 @@ const nextConfig: NextConfig = {
     loaderFile: "./src/lib/cloudinary-loader.ts",
   },
   async redirects() {
-    // Endereços antigos (/torneios/…) levam aos novos (/eventos/…).
     return [
+      // Primeiro endereço do site leva ao atual. Trocou de domínio? Atualize o destino.
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "site-fotografia-cyan.vercel.app" }],
+        destination: "https://matheusfotos.vercel.app/:path*",
+        permanent: false,
+      },
+      // Endereços antigos (/torneios/…) levam aos novos (/eventos/…).
       { source: "/torneios", destination: "/eventos", permanent: true },
       { source: "/torneios/:slug", destination: "/eventos/:slug", permanent: true },
     ];
