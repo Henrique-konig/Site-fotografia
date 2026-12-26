@@ -115,7 +115,7 @@ export default async function Inicio() {
           {PASSOS.map((p, i) => (
             <li key={p.titulo} data-revelar style={{ "--atraso": `${i * 120}ms` } as React.CSSProperties} className="border-t border-white/15 pt-6">
               <span className="font-serif text-6xl leading-none text-violeta italic">{i + 1}</span>
-              <h3 className="mt-4 text-xl">{p.titulo}</h3>
+              <h3 className="mt-4 text-xl break-words hyphens-auto">{p.titulo}</h3>
               <p className="mt-2 text-bruma">{p.texto}</p>
             </li>
           ))}

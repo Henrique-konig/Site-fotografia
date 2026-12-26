@@ -24,10 +24,10 @@ export default function PainelLayout({ children }: LayoutProps<"/admin">) {
             Painel
           </Link>
           <nav aria-label="Painel" className="order-last -mx-2 w-full overflow-x-auto sm:order-none sm:mx-0 sm:w-auto">
-            <ul className="flex gap-1">
+            <ul className="flex justify-between sm:justify-start sm:gap-1">
               {menu.map((m) => (
                 <li key={m.href}>
-                  <Link href={m.href} className="flex min-h-11 items-center rounded px-2 font-semibold whitespace-nowrap text-cinza hover:text-tinta">
+                  <Link href={m.href} className="flex min-h-11 items-center rounded px-1.5 text-[clamp(0.8125rem,4vw,1rem)] font-semibold whitespace-nowrap sm:px-2 text-cinza hover:text-tinta">
                     {m.rotulo}
                   </Link>
                 </li>

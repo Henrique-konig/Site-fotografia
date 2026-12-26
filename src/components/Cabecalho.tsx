@@ -16,12 +16,12 @@ export function Cabecalho({ nome }: { nome: string }) {
       >
         Pular para o conteúdo
       </a>
-      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-6 px-4 py-2 md:px-8">
-        <Link href="/" className="titulo flex min-h-11 items-center gap-2.5 text-lg">
-          <Image src="/logo.webp" alt="" width={44} height={44} unoptimized priority className="size-11 rounded-full" />
-          {nome}
+      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-3 px-4 md:gap-x-6 py-2 md:px-8">
+        <Link href="/" className="titulo flex min-h-11 min-w-0 flex-1 items-center gap-2.5 text-sm leading-tight md:flex-none md:text-lg">
+          <Image src="/logo.webp" alt="" width={44} height={44} unoptimized priority className="size-11 shrink-0 rounded-full" />
+          <span className="min-w-0 break-words">{nome}</span>
         </Link>
-        <Link href="/orcamento" className="btn btn-principal md:order-last">
+        <Link href="/orcamento" className="btn btn-principal shrink-0 md:order-last">
           Orçamento
         </Link>
         <nav aria-label="Principal" className="-mx-2 w-full md:mx-0 md:ml-auto md:w-auto">

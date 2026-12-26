@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BotaoInstalar } from "@/components/BotaoInstalar";
 import { db } from "@/lib/db";
 import { exigirAdmin } from "@/lib/sessao";
 
@@ -22,6 +23,8 @@ export default async function Painel() {
         <li className="rounded-lg border-2 border-linha p-4"><p className="titulo text-2xl">{fotos}</p><p className="text-cinza">fotos ({rascunhos} não publicadas)</p></li>
         <li className="rounded-lg border-2 border-linha p-4"><p className="titulo text-2xl">{pendentesMenor}</p><p className="text-cinza">fotos com menor aguardando autorização</p></li>
       </ul>
+      <p className="mt-8 text-cinza">Use o painel como app no celular ou computador:</p>
+      <BotaoInstalar className="btn btn-secundario mt-3" />
     </>
   );
 }
