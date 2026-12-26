@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { BotaoInstalar } from "@/components/BotaoInstalar";
 
 export function Rodape({ nome, instagram }: { nome: string; instagram: string }) {
   const link = "flex min-h-11 items-center rounded-full px-3 text-bruma transition-colors hover:text-osso";
@@ -26,6 +27,7 @@ export function Rodape({ nome, instagram }: { nome: string; instagram: string })
               )}
             </li>
             <li><Link href="/privacidade" className={link}>Privacidade e uso de imagem</Link></li>
+            <li><BotaoInstalar className={link} /></li>
           </ul>
         </div>
       </div>

@@ -140,6 +140,10 @@ As **categorias** viram os serviços da página inicial, os filtros do portfóli
 5. Clique em **Deploy** (ou **Redeploy**). O build lê o banco: sem as tabelas criadas, o deploy falha.
 6. Domínio: **Settings → Domains** → adicione o domínio e siga as instruções de DNS. Depois atualize `NEXT_PUBLIC_SITE_URL` e faça **Redeploy**.
 
+### Instalar como app (PWA)
+
+São dois apps: o **site** (botão "Instalar app" no rodapé) e o **painel** (botão em `/admin`, abre direto no painel). Atualizam sozinhos a cada deploy e precisam de internet. Trocou a logo? Refaça `public/logo-192.png`, `logo-512.png` e `logo-maskable-512.png` (esta com margem).
+
 ### Marca d'água nas fotos de evento
 
 Foto enviada por arquivo **com evento escolhido** já é gravada com a marca (logo + riscos, `public/marca.png`): não existe versão limpa no Cloudinary, então guarde o original no Drive. Foto sem evento vai para o portfólio, sem marca. Foto de evento não aparece no portfólio. Desligar: `NEXT_PUBLIC_MARCA_DAGUA=off` + Redeploy.

@@ -39,7 +39,7 @@ export default async function ListaFotos({ searchParams }: PageProps<"/admin/fot
       {sp.sobrou && <p role="alert" className="mt-4 rounded-lg bg-destaque/15 p-3 font-semibold text-destaque-escuro">Saíram do site, mas não consegui apagar os arquivos no Cloudinary. Apague por lá, em Assets.</p>}
       <form className="mt-6 flex flex-wrap items-end gap-2" action="/admin/fotos">
         <label className="w-full font-semibold sm:w-auto" htmlFor="torneio">Filtrar por evento</label>
-        <select id="torneio" name="torneio" defaultValue={torneio} className="min-h-11 rounded-lg border-2 border-linha bg-grafite px-3">
+        <select id="torneio" name="torneio" defaultValue={torneio} className="min-h-11 min-w-0 flex-1 rounded-lg border-2 border-linha bg-grafite px-3 sm:flex-none">
           <option value="">Todos</option>
           {torneios.map((t) => <option key={t.id} value={t.id}>{t.nome}</option>)}
         </select>

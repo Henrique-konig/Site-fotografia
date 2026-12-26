@@ -26,6 +26,7 @@ export async function generateMetadata(): Promise<Metadata> {
     metadataBase: new URL(SITE_URL),
     title: { default: `${site.nome} — Fotografia profissional`, template: `%s · ${site.nome}` },
     description: descricao,
+    appleWebApp: { capable: true, title: "MatheusFotos", statusBarStyle: "black" },
     alternates: { canonical: "/" },
     openGraph: {
       type: "website",
