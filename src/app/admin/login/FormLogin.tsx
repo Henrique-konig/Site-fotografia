@@ -24,7 +24,11 @@ export function FormLogin() {
     setErro(
       error.status === 429
         ? "Muitas tentativas. Espere 15 minutos e tente de novo."
-        : "E-mail ou senha incorretos. Confira e tente de novo.",
+        : error.status === 401
+          ? "E-mail ou senha incorretos. Confira e tente de novo."
+          : error.status === 403
+            ? `Este endereço não é o oficial do site. Entre por ${process.env.NEXT_PUBLIC_SITE_URL}/admin`
+            : "Não consegui entrar agora (não é a sua senha). Confira a internet e tente de novo.",
     );
   }
 

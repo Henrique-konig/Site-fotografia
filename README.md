@@ -98,7 +98,6 @@ Variáveis do `.env` (o `.env` nunca vai para o Git; o modelo está em `.env.exa
 
 ## 5. Administrador
 
-- Só existe **um** administrador. Não há cadastro pelo site.
 - Criar um administrador ou trocar a senha dele: `npm run admin:criar -- email@exemplo.com` (rode com o `.env` apontando para o banco certo). Pode haver mais de um: rode de novo com outro e-mail para cada pessoa. Trocar a senha derruba as sessões abertas dessa pessoa. Não existe cadastro pelo site: só quem roda o script cria contas.
 - Senha com no mínimo 10 caracteres, guardada com hash (scrypt).
 - Depois de 5 senhas erradas, o mesmo endereço de IP fica bloqueado por 15 minutos.
